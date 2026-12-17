@@ -1,252 +1,70 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roger Wu — 把時間還給人與生活</title>
-<meta name="description" content="代理式 AI 協助尋找、整理例行事項與二手出售。Agentic AI help in Chinese, English and German.">
-<style>
-:root{--bg:#f7f2e9;--ink:#17352c;--muted:#5d6f68;--green:#14532d;--green2:#1d6b45;--accent:#c96f3b;--card:#fffdf8;--line:#e2d8c8;--soft:#eaf2e8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(247,242,233,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-weight:600}
-.langs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}.langs button{border:0;background:transparent;padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700;color:var(--muted)}.langs button.active{background:var(--green);color:white}
-.hero{padding:86px 0 64px;display:grid;grid-template-columns:1.15fr.85fr;gap:48px;align-items:center}
-.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
-h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.08;margin:14px 0 20px;letter-spacing:-.035em}
-.lead{font-size:1.22rem;color:var(--muted);max-width:42rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;font-weight:800;text-decoration:none;border:1px solid var(--green);cursor:pointer;font:inherit}.btn.primary{background:var(--green);color:#fff}.btn.ghost{background:transparent;color:var(--green)}
-.hero-card{background:var(--green);color:#fff;border-radius:28px;padding:30px;box-shadow:0 24px 60px rgba(20,83,45,.22);transform:rotate(1deg)}
-.hero-card h2{margin-top:0;font-size:1.5rem}.hero-card li{margin:12px 0}.hero-card.note{color:#cfe5d4}
-section{padding:58px 0}.section-head{max-width:760px;margin-bottom:28px}h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.18;margin:8px 0 12px;letter-spacing:-.025em}.section-head p{color:var(--muted);font-size:1.08rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}.card.icon{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.35rem}.card h3{margin:16px 0 8px;font-size:1.25rem}.card p,.card li{color:var(--muted)}.card ul{padding-left:1.2rem}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{background:#fff;border-top:4px solid var(--accent);border-radius:18px;padding:22px}.step b{color:var(--accent);font-size:.85rem;letter-spacing:.1em}.step h3{margin:8px 0}.step p{color:var(--muted);margin:0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
-label{display:block;font-weight:750;margin:16px 0 6px}input,select,textarea{width:100%;border:1px solid #cfc4b2;background:white;border-radius:13px;padding:12px 14px;font:inherit;color:var(--ink)}textarea{min-height:110px;resize:vertical}
-.photo-preview{display:none;width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:14px}.output{white-space:pre-wrap;background:#102a22;color:#eef7ef;border-radius:16px;padding:20px;min-height:220px;margin-top:18px}
-.small{font-size:.92rem;color:var(--muted)}.principles{background:var(--soft);border-radius:28px;padding:34px}.principles.grid{margin-top:22px}.principles.card{background:rgba(255,255,255,.72)}
-footer{padding:42px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
-@media(max-width:860px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding-top:54px}}
-@media(max-width:540px){.steps{grid-template-columns:1fr}nav{align-items:flex-start}.langs button{padding:6px 9px}}
-
-.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.listing{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}.listing .price{font-size:1.5rem;font-weight:850;color:var(--green)}.listing .meta{color:var(--muted)}.badge{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:750}
-.locked{border:2px dashed #c9b99d;border-radius:24px;padding:28px;background:#fffaf0}.workspace{display:none}.workspace.open{display:block}.item-row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.item-row small{color:var(--muted);display:block}.row-actions{display:flex;gap:8px;flex-wrap:wrap}.small-btn{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:700}
-@media(max-width:860px){.listings{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
+<title>贖回光陰 Redeem the Time · Roger Wu</title><meta name="description" content="把時間還給人與生活：代理式 AI 協助尋找、例行事項與二手出售。">
+<link rel="stylesheet" href="./styles.css"></head><body>
 <header><div class="wrap"><nav>
-<div class="brand">Roger Wu<small data-i18n="brandSub">Bremen · 中文 / English / Deutsch</small></div>
-<a class="btn ghost" href="#workspace" data-i18n="loginNav">登入共同編輯</a><div class="langs" aria-label="Language">
-<button data-lang="zh" class="active">中文</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
-</div></nav></div></header>
-
+<div class="brand"><span data-i18n="brand">贖回光陰</span><small>Roger Wu · Bremen · 中文 / English / Deutsch</small></div>
+<div class="main-nav"><a href="index.html" data-i18n="navTopic" class="active"></a><a href="shop.html" data-i18n="navShop" class=""></a><a href="workspace.html" data-i18n="navWorkspace" class=""></a></div>
+<div class="langs"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+</nav></div></header>
 <main>
-<div class="wrap hero">
-<div>
-<div class="eyebrow" data-i18n="eyebrow">Agentic AI · 代理式 AI</div>
-<h1 data-i18n="heroTitle">把時間還給人與生活。</h1>
-<p class="lead" data-i18n="heroLead">那些你一直想找、想做，卻總是沒有時間的事；那些每天重複、花掉許多時間的例行事項，可以先交給 AI 準備、整理和追蹤。你保留最後的決定，把注意力留給家人、朋友和真正重要的事。</p>
-<div class="actions"><a class="btn primary" href="#wish" data-i18n="ctaWish">說出你想交辦的事</a><a class="btn ghost" href="#secondhand" data-i18n="ctaSell">試試二手出售助手</a></div>
-</div>
-<aside class="hero-card">
-<h2 data-i18n="heroCardTitle">你只要說一句，或拍一張照</h2>
-<ul>
-<li data-i18n="heroCard1">AI 先搜尋、比較、整理選項</li>
-<li data-i18n="heroCard2">草稿、價格和回覆先給你確認</li>
-<li data-i18n="heroCard3">你點頭後，才執行與持續追蹤</li>
-</ul>
-<p class="note" data-i18n="heroCardNote">不是把生活交給機器，而是把瑣事從生活裡移開。</p>
-</aside>
-</div>
+<div class="wrap hero"><div>
+<div class="eyebrow" data-i18n="eyebrow"></div>
+<h1 data-i18n="heroTitle"></h1><p class="lead" data-i18n="heroLead"></p>
+<div class="actions"><a class="btn primary" href="./shop.html" data-i18n="toShop"></a>
+<a class="btn ghost" href="#wish" data-i18n="ctaWish"></a></div>
+<p class="small" data-i18n="topicNote"></p></div>
+<aside class="hero-card"><h2 data-i18n="heroCardTitle"></h2>
+<ul><li data-i18n="heroCard1"></li><li data-i18n="heroCard2"></li><li data-i18n="heroCard3"></li></ul>
+<p class="note" data-i18n="heroCardNote"></p></aside></div>
 
 <section><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="servicesEyebrow">可以幫忙什麼</div><h2 data-i18n="servicesTitle">從一件小事開始</h2><p data-i18n="servicesLead">先找出最耗時間、最容易忘記，或一直擱著的那一件事。</p></div>
+<div class="section-head"><div class="eyebrow" data-i18n="servicesEyebrow"></div>
+<h2 data-i18n="servicesTitle"></h2><p data-i18n="servicesLead"></p></div>
 <div class="grid">
-<article class="card"><div class="icon">⌕</div><h3 data-i18n="s1Title">尋找與比較</h3><p data-i18n="s1Text">找資料、產品、服務、活動或適合的選項，整理成看得懂、能決定的比較。</p><ul><li data-i18n="s1a">價格、時間與條件查證</li><li data-i18n="s1b">優缺點與取捨說清楚</li><li data-i18n="s1c">附上來源，不憑空猜測</li></ul></article>
-<article class="card"><div class="icon">↻</div><h3 data-i18n="s2Title">例行事項</h3><p data-i18n="s2Text">信件、行事曆、清單、收據、提醒與家庭群組訊息，定期整理成簡短摘要。</p><ul><li data-i18n="s2a">重要事項不漏掉</li><li data-i18n="s2b">待確認事項集中列出</li><li data-i18n="s2c">不擅自刪除或寄出</li></ul></article>
-<article class="card"><div class="icon">▣</div><h3 data-i18n="s3Title">二手出售</h3><p data-i18n="s3Text">家裡有東西要賣，你只管拍照。AI 協助描述、查價、寫刊登文，也可以在本人設定的底線內議價；每一則出價都通知本人，本人隨時可追蹤、落槌或介入接手。</p><ul><li data-i18n="s3a">中英德三語刊登草稿</li><li data-i18n="s3b">合理價格區間與理由</li><li data-i18n="s3c">你確認後才刊登、回覆</li></ul></article>
+<article class="card"><div class="icon">⌕</div><h3 data-i18n="s1Title"></h3><p data-i18n="s1Text"></p>
+<ul><li data-i18n="s1a"></li><li data-i18n="s1b"></li><li data-i18n="s1c"></li></ul></article>
+<article class="card"><div class="icon">↻</div><h3 data-i18n="s2Title"></h3><p data-i18n="s2Text"></p>
+<ul><li data-i18n="s2a"></li><li data-i18n="s2b"></li><li data-i18n="s2c"></li></ul></article>
+<article class="card"><div class="icon">▣</div><h3 data-i18n="s3Title"></h3><p data-i18n="s3Text"></p>
+<ul><li data-i18n="s3a"></li><li data-i18n="s3b"></li><li data-i18n="s3c"></li></ul>
+<div class="actions"><a class="btn primary" href="./shop.html" data-i18n="toShop"></a></div></article>
 </div></div></section>
 
 <section><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="howEyebrow">運作方式</div><h2 data-i18n="howTitle">AI 做準備，你做決定</h2></div>
+<div class="section-head"><div class="eyebrow" data-i18n="howEyebrow"></div><h2 data-i18n="howTitle"></h2></div>
 <div class="steps">
-<div class="step"><b>01</b><h3 data-i18n="step1Title">說出來</h3><p data-i18n="step1Text">用中文、英文或德文，文字、語音或照片都可以。</p></div>
-<div class="step"><b>02</b><h3 data-i18n="step2Title">先準備</h3><p data-i18n="step2Text">AI 搜尋、整理、計算，做出選項或草稿。</p></div>
-<div class="step"><b>03</b><h3 data-i18n="step3Title">你確認</h3><p data-i18n="step3Text">寄出、刊登、付款或刪除之前，先由你點頭。</p></div>
-<div class="step"><b>04</b><h3 data-i18n="step4Title">持續追蹤</h3><p data-i18n="step4Text">等回覆、提醒期限，直到事情真正完成。</p></div>
+<div class="step"><b>01</b><h3 data-i18n="step1Title"></h3><p data-i18n="step1Text"></p></div>
+<div class="step"><b>02</b><h3 data-i18n="step2Title"></h3><p data-i18n="step2Text"></p></div>
+<div class="step"><b>03</b><h3 data-i18n="step3Title"></h3><p data-i18n="step3Text"></p></div>
+<div class="step"><b>04</b><h3 data-i18n="step4Title"></h3><p data-i18n="step4Text"></p></div>
 </div></div></section>
-
-<section id="secondhand"><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="sellEyebrow">二手出售助手 · 示範</div><h2 data-i18n="sellTitle">只管拍照，先產生刊登草稿</h2><p data-i18n="sellLead">這個預覽版只在你的瀏覽器裡產生草稿，照片不會上傳。正式版可再接上 AI 辨識、行情查詢與平台刊登。</p></div>
-<div class="split">
-<form class="panel" id="sellForm">
-<label for="photo" data-i18n="photoLabel">物品照片</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" class="photo-preview" alt="">
-<label for="item" data-i18n="itemLabel">物品名稱</label><input id="item" data-i18n-ph="itemPh" placeholder="例如：兒童腳踏車">
-<label for="condition" data-i18n="conditionLabel">狀況</label><select id="condition"><option value="good" data-i18n="condGood">良好，正常使用痕跡</option><option value="likeNew" data-i18n="condLikeNew">近全新</option><option value="used" data-i18n="condUsed">有明顯使用痕跡，功能正常</option></select>
-<label for="price" data-i18n="priceLabel">希望價格（€，可留空）</label><input id="price" inputmode="decimal" placeholder="45">
-<label for="city" data-i18n="cityLabel">取貨地點（只寫城市／區域）</label><input id="city" placeholder="Bremen">
-<div class="actions"><button class="btn primary" type="submit" data-i18n="makeDraft">產生三語草稿</button></div>
-<p class="small" data-i18n="sellPrivacy">不要在公開刊登中放完整住址、電話或付款資料。面交與付款方式由你最後確認。</p>
-</form>
-<div class="panel"><h3 data-i18n="draftTitle">刊登草稿</h3><div id="draft" class="output" data-i18n="draftEmpty">填寫左邊資料後，這裡會出現中文、英文與德文草稿。</div><div class="actions"><button class="btn ghost" id="copyDraft" type="button" data-i18n="copy">複製草稿</button></div></div>
-</div></div></section>
-
-
-<section id="showcase"><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="showEyebrow">對外展示</div><h2 data-i18n="showTitle">公開展示，議價直接聯繫本人</h2><p data-i18n="showLead">訪客只看得到已公開的物品。想議價或約取貨，直接聯繫物品本人；網站和 AI 不代為議價、不經手付款。</p></div>
-<div id="publicListings" class="listings"></div>
-</div></section>
-
-
-<section id="negotiate"><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="negEyebrow">AI 議價 · 本人追蹤</div><h2 data-i18n="negTitle">AI 先談，本人隨時落槌或介入</h2><p data-i18n="negLead">買家出價後，AI 只在本人設定的底線內回覆，絕不透露底線、地址或付款資料。每一則出價與回覆都通知本人；本人在工作區追蹤所有議價串，隨時可以落槌成交、暫停 AI 或接手親自談。</p></div>
-<div class="split">
-<form class="panel" id="offerForm"><h3 data-i18n="offerTitle">買家出價（示範）</h3>
-<label data-i18n="offerItem">物品</label><select id="offerItem"></select>
-<label data-i18n="offerPrice">出價（€）</label><input id="offerPrice" inputmode="decimal" required>
-<label data-i18n="offerName">你的稱呼</label><input id="offerName" placeholder="Alex">
-<label data-i18n="offerMsg">訊息</label><textarea id="offerMsg"></textarea>
-<div class="actions"><button class="btn primary" type="submit" data-i18n="sendOffer">送出出價</button></div>
-<p class="small" id="offerReply"></p></form>
-<div class="panel"><h3 data-i18n="inboxTitle">本人議價追蹤（示範）</h3><p class="small" data-i18n="inboxNote">正式版每則出價會即時通知本人（Email／訊息），這裡是追蹤與落槌／介入的操作台。</p><div id="threadList"></div><h3 data-i18n="notifyTitle">本人通知紀錄</h3><div id="notifyList" class="small"></div></div>
-</div></div></section>
-
-<section id="workspace"><div class="wrap">
-<div class="section-head"><div class="eyebrow" data-i18n="wsEyebrow">登入＋邀請碼</div><h2 data-i18n="wsTitle">共同編輯工作區</h2><p data-i18n="wsLead">和 Familienbudget 一樣：先登入，再用邀請碼加入共同空間。成員可以一起新增、修改物品與交辦事項；未公開的草稿和內部備註，訪客看不到。</p></div>
-<div class="locked" id="lockedPanel">
-<h3 data-i18n="lockedTitle">預覽版登入示範</h3>
-<p class="small" data-i18n="lockedNote">這是本機示範閘門，不是真正的安全登入。正式版會接 Google 登入、邀請碼與資料庫權限規則；沒有加入共同空間的人，即使登入也看不到內容。</p>
-<label for="inviteCode" data-i18n="inviteLabel">邀請碼</label><input id="inviteCode" placeholder="DEMO-2026">
-<div class="actions"><button class="btn primary" id="demoLogin" type="button" data-i18n="demoLogin">以示範身分登入並加入</button></div>
-</div>
-<p class="small" id="cloudStatus"></p><div class="workspace" id="workspacePanel">
-<div class="split">
-<form class="panel" id="itemForm">
-<h3 data-i18n="editTitle">新增／編輯物品</h3>
-<input type="hidden" id="itemId">
-<label data-i18n="fTitle">物品名稱</label><input id="fTitle" required>
-<label data-i18n="fPrice">展示價格（€）</label><input id="fPrice" inputmode="decimal">
-<label data-i18n="fFloor">AI 議價底線（€，不公開）</label><input id="fFloor" inputmode="decimal">
-<label data-i18n="fCity">取貨城市／區域</label><input id="fCity" placeholder="Bremen">
-<label data-i18n="fOwner">物品本人</label><input id="fOwner" placeholder="Roger">
-<label data-i18n="fEmail">本人聯絡 Email（公開聯繫用）</label><input id="fEmail" type="email" placeholder="c.roger.wu@gmail.com">
-<label data-i18n="fStatus">狀態</label><select id="fStatus"><option value="draft" data-i18n="stDraft">草稿</option><option value="review" data-i18n="stReview">待確認</option><option value="published" data-i18n="stPublished">已公開展示</option><option value="sold" data-i18n="stSold">已售出</option></select>
-<label data-i18n="fNotes">內部備註（不公開）</label><textarea id="fNotes"></textarea>
-<div class="actions"><button class="btn primary" type="submit" data-i18n="saveItem">儲存</button><button class="btn ghost" type="button" id="resetItem" data-i18n="newItem">新增另一件</button></div>
-</form>
-<div class="panel"><h3 data-i18n="itemsTitle">共同編輯清單</h3><p class="small" data-i18n="itemsNote">預覽資料只存在這台裝置的瀏覽器。正式版會即時同步給受邀成員，並記錄誰修改了什麼。</p><div id="itemList"></div></div>
-</div></div>
-</div></section>
 
 <section id="wish"><div class="wrap"><div class="split">
-<div><div class="eyebrow" data-i18n="wishEyebrow">你的願望清單</div><h2 data-i18n="wishTitle">有什麼事，你一直想做卻沒時間？</h2><p class="lead" data-i18n="wishLead">寫下一件就好。越具體，越容易判斷 AI 能先幫你做到哪一步。</p></div>
+<div><div class="eyebrow" data-i18n="wishEyebrow"></div><h2 data-i18n="wishTitle"></h2>
+<p class="lead" data-i18n="wishLead"></p></div>
 <form class="panel" id="wishForm">
-<label for="wishType" data-i18n="wishTypeLabel">類型</label><select id="wishType"><option data-i18n="wishFind">幫我找／比較</option><option data-i18n="wishRoutine">例行事項自動化</option><option data-i18n="wishSell">二手出售</option><option data-i18n="wishOther">其他</option></select>
-<label for="wishText" data-i18n="wishTextLabel">想交辦的事</label><textarea id="wishText" data-i18n-ph="wishPh" placeholder="例如：幫我整理家裡要賣的東西，我只想拍照……"></textarea>
-<div class="actions"><button class="btn primary" type="submit" data-i18n="sendWish">用 Email 寄給 Roger</button></div>
-<p class="small" data-i18n="wishNote">按下後會打開你的郵件程式，內容由你檢查後再寄出；網站本身不儲存資料。</p>
-</form>
+<label data-i18n="wishTypeLabel"></label><select id="wishType">
+<option data-i18n="wishFind"></option><option data-i18n="wishRoutine"></option>
+<option data-i18n="wishSell"></option><option data-i18n="wishOther"></option></select>
+<label data-i18n="wishTextLabel"></label><textarea id="wishText" data-i18n-ph="wishPh"></textarea>
+<div class="actions"><button class="btn primary" type="submit" data-i18n="sendWish"></button></div>
+<p class="small" data-i18n="wishNote"></p></form>
 </div></div></section>
 
 <section><div class="wrap"><div class="principles">
-<div class="eyebrow" data-i18n="principlesEyebrow">原則</div><h2 data-i18n="principlesTitle">省時間，也保留人的判斷</h2>
+<div class="eyebrow" data-i18n="principlesEyebrow"></div><h2 data-i18n="principlesTitle"></h2>
 <div class="grid">
-<div class="card"><h3 data-i18n="p1Title">先確認，再行動</h3><p data-i18n="p1Text">AI 議價不低於本人設定的底線、不公開地址與付款資料；每一則出價通知本人，本人隨時落槌或介入。</p></div>
-<div class="card"><h3 data-i18n="p2Title">資料最小化</h3><p data-i18n="p2Text">只使用完成事情需要的資料；私人地址與付款資訊不公開。</p></div>
-<div class="card"><h3 data-i18n="p3Title">結果可檢查</h3><p data-i18n="p3Text">價格、來源、草稿與進度都攤開來，讓你知道 AI 做了什麼。</p></div>
+<div class="card"><h3 data-i18n="p1Title"></h3><p data-i18n="p1Text"></p></div>
+<div class="card"><h3 data-i18n="p2Title"></h3><p data-i18n="p2Text"></p></div>
+<div class="card"><h3 data-i18n="p3Title"></h3><p data-i18n="p3Text"></p></div>
 </div></div></div></section>
 </main>
-<footer><div class="wrap"><strong>Roger Wu</strong> · Bremen<br><span data-i18n="footer">中文 / English / Deutsch — 把瑣事交給 AI，把時間留給人。</span></div></footer>
-
-<script>
-const T={
-zh:{brandSub:"Bremen · 中文 / English / Deutsch",eyebrow:"代理式 AI",heroTitle:"把時間還給人與生活。",heroLead:"那些你一直想找、想做，卻總是沒有時間的事；那些每天重複、花掉許多時間的例行事項，可以先交給 AI 準備、整理和追蹤。你保留最後的決定，把注意力留給家人、朋友和真正重要的事。",ctaWish:"說出你想交辦的事",ctaSell:"試試二手出售助手",heroCardTitle:"你只要說一句，或拍一張照",heroCard1:"AI 先搜尋、比較、整理選項",heroCard2:"草稿、價格和回覆先給你確認",heroCard3:"你點頭後，才執行與持續追蹤",heroCardNote:"不是把生活交給機器，而是把瑣事從生活裡移開。",servicesEyebrow:"可以幫忙什麼",servicesTitle:"從一件小事開始",servicesLead:"先找出最耗時間、最容易忘記，或一直擱著的那一件事。",s1Title:"尋找與比較",s1Text:"找資料、產品、服務、活動或適合的選項，整理成看得懂、能決定的比較。",s1a:"價格、時間與條件查證",s1b:"優缺點與取捨說清楚",s1c:"附上來源，不憑空猜測",s2Title:"例行事項",s2Text:"信件、行事曆、清單、收據、提醒與家庭群組訊息，定期整理成簡短摘要。",s2a:"重要事項不漏掉",s2b:"待確認事項集中列出",s2c:"不擅自刪除或寄出",s3Title:"二手出售",s3Text:"家裡有東西要賣，你只管拍照。AI 協助描述、查價、寫刊登文，也可以在本人設定的底線內議價；每一則出價都通知本人，本人隨時可追蹤、落槌或介入接手。",s3a:"中英德三語刊登草稿",s3b:"合理價格區間與理由",s3c:"你確認後才刊登、回覆",howEyebrow:"運作方式",howTitle:"AI 做準備，你做決定",step1Title:"說出來",step1Text:"用中文、英文或德文，文字、語音或照片都可以。",step2Title:"先準備",step2Text:"AI 搜尋、整理、計算，做出選項或草稿。",step3Title:"你確認",step3Text:"寄出、刊登、付款或刪除之前，先由你點頭。",step4Title:"持續追蹤",step4Text:"等回覆、提醒期限，直到事情真正完成。",sellEyebrow:"二手出售助手 · 示範",sellTitle:"只管拍照，先產生刊登草稿",sellLead:"這個預覽版只在你的瀏覽器裡產生草稿，照片不會上傳。正式版可再接上 AI 辨識、行情查詢與平台刊登。",photoLabel:"物品照片",itemLabel:"物品名稱",itemPh:"例如：兒童腳踏車",conditionLabel:"狀況",condGood:"良好，正常使用痕跡",condLikeNew:"近全新",condUsed:"有明顯使用痕跡，功能正常",priceLabel:"希望價格（€，可留空）",cityLabel:"取貨地點（只寫城市／區域）",makeDraft:"產生三語草稿",sellPrivacy:"不要在公開刊登中放完整住址、電話或付款資料。面交與付款方式由你最後確認。",draftTitle:"刊登草稿",draftEmpty:"填寫左邊資料後，這裡會出現中文、英文與德文草稿。",copy:"複製草稿",wishEyebrow:"你的願望清單",wishTitle:"有什麼事，你一直想做卻沒時間？",wishLead:"寫下一件就好。越具體，越容易判斷 AI 能先幫你做到哪一步。",wishTypeLabel:"類型",wishFind:"幫我找／比較",wishRoutine:"例行事項自動化",wishSell:"二手出售",wishOther:"其他",wishTextLabel:"想交辦的事",wishPh:"例如：幫我整理家裡要賣的東西，我只想拍照……",sendWish:"用 Email 寄給 Roger",wishNote:"按下後會打開你的郵件程式，內容由你檢查後再寄出；網站本身不儲存資料。",principlesEyebrow:"原則",principlesTitle:"省時間，也保留人的判斷",p1Title:"先確認，再行動",p1Text:"AI 議價不低於本人設定的底線、不公開地址與付款資料；每一則出價通知本人，本人隨時落槌或介入。",p2Title:"資料最小化",p2Text:"只使用完成事情需要的資料；私人地址與付款資訊不公開。",p3Title:"結果可檢查",p3Text:"價格、來源、草稿與進度都攤開來，讓你知道 AI 做了什麼。",footer:"中文 / English / Deutsch — 把瑣事交給 AI，把時間留給人。"},
-en:{brandSub:"Bremen · 中文 / English / Deutsch",eyebrow:"Agentic AI",heroTitle:"Give time back to people and life.",heroLead:"The things you keep meaning to find or do, but never have time for. The routines that quietly consume your week. Let AI research, prepare and follow up first — while you keep the final decision and your attention for family, friends and what truly matters.",ctaWish:"Tell me what you would delegate",ctaSell:"Try the resale assistant",heroCardTitle:"Just say it, or take a photo",heroCard1:"AI searches, compares and organises options",heroCard2:"Drafts, prices and replies come to you first",heroCard3:"Only after your approval does it act and follow up",heroCardNote:"Not handing life over to a machine — moving the busywork out of life.",servicesEyebrow:"How it can help",servicesTitle:"Start with one small thing",servicesLead:"Find the task that takes the most time, is easiest to forget, or has been waiting the longest.",s1Title:"Find & compare",s1Text:"Research products, services, activities or information and turn them into a clear, decidable comparison.",s1a:"Prices, times and conditions checked",s1b:"Trade-offs explained plainly",s1c:"Sources included, no guessing",s2Title:"Everyday routines",s2Text:"Email, calendars, lists, receipts, reminders and family messages, distilled into short summaries.",s2a:"Important things do not slip through",s2b:"Open questions gathered in one place",s2c:"Nothing deleted or sent without you",s3Title:"Selling second-hand",s3Text:"Have things at home to sell? You just take photos. AI helps describe, price and draft the listing, and can negotiate within limits the owner sets. Every offer notifies the owner, who can track, close the deal, or step in at any time.",s3a:"Listing drafts in Chinese, English & German",s3b:"A fair price range, with reasons",s3c:"Published and answered only after your approval",howEyebrow:"How it works",howTitle:"AI prepares. You decide.",step1Title:"Say it",step1Text:"In Chinese, English or German — by text, voice or photo.",step2Title:"Prepare",step2Text:"AI searches, organises and calculates options or drafts.",step3Title:"You approve",step3Text:"Before anything is sent, listed, paid or deleted.",step4Title:"Follow through",step4Text:"Replies and deadlines are tracked until it is truly done.",sellEyebrow:"Resale assistant · Demo",sellTitle:"Take a photo. Get a listing draft.",sellLead:"This preview creates the draft only in your browser; your photo is not uploaded. A full version can add AI recognition, market-price research and marketplace posting.",photoLabel:"Photo of the item",itemLabel:"Item name",itemPh:"e.g. children's bicycle",conditionLabel:"Condition",condGood:"Good, normal signs of use",condLikeNew:"Like new",condUsed:"Visible signs of use, fully working",priceLabel:"Asking price (€, optional)",cityLabel:"Pickup area (city/district only)",makeDraft:"Create trilingual draft",sellPrivacy:"Never put your full address, phone number or payment details in a public listing. You confirm handover and payment.",draftTitle:"Listing draft",draftEmpty:"Fill in the form and Chinese, English and German drafts will appear here.",copy:"Copy draft",wishEyebrow:"Your wish list",wishTitle:"What have you wanted to do, but never had time for?",wishLead:"Name just one thing. The more concrete it is, the easier it is to see how far AI can take it first.",wishTypeLabel:"Type",wishFind:"Find / compare for me",wishRoutine:"Automate a routine",wishSell:"Sell second-hand items",wishOther:"Something else",wishTextLabel:"What would you delegate?",wishPh:"e.g. Help me sell things at home — I only want to take photos…",sendWish:"Email it to Roger",wishNote:"This opens your mail app so you can review before sending. The website itself stores nothing.",principlesEyebrow:"Principles",principlesTitle:"Save time. Keep human judgement.",p1Title:"Approval before action",p1Text:"AI never negotiates below the owner's floor and never shares address or payment details; every offer notifies the owner, who can close or step in anytime.",p2Title:"Minimum data",p2Text:"Only what the task needs. Private addresses and payment details stay private.",p3Title:"Checkable results",p3Text:"Prices, sources, drafts and progress are visible, so you know what the AI did.",footer:"中文 / English / Deutsch — busywork to AI, time back to people."},
-de:{brandSub:"Bremen · 中文 / English / Deutsch",eyebrow:"Agentische KI",heroTitle:"Zeit zurück für Menschen und Leben.",heroLead:"Die Dinge, die du schon lange suchen oder erledigen wolltest, für die aber nie Zeit bleibt. Die Routinen, die jede Woche leise Stunden fressen. KI recherchiert, bereitet vor und bleibt dran — die letzte Entscheidung bleibt bei dir, deine Aufmerksamkeit bei Familie, Freunden und dem, was wirklich zählt.",ctaWish:"Sag, was du abgeben würdest",ctaSell:"Verkaufsassistent testen",heroCardTitle:"Einfach sagen — oder fotografieren",heroCard1:"KI sucht, vergleicht und ordnet Optionen",heroCard2:"Entwürfe, Preise und Antworten zuerst an dich",heroCard3:"Erst nach deinem Okay wird gehandelt und nachgefasst",heroCardNote:"Nicht das Leben an eine Maschine abgeben — sondern die Kleinarbeit aus dem Leben herausnehmen.",servicesEyebrow:"Wobei es hilft",servicesTitle:"Mit einer kleinen Sache anfangen",servicesLead:"Finde die Aufgabe, die am meisten Zeit kostet, am leichtesten vergessen wird oder am längsten wartet.",s1Title:"Finden & vergleichen",s1Text:"Produkte, Dienste, Veranstaltungen oder Informationen recherchieren und in einen klaren, entscheidbaren Vergleich bringen.",s1a:"Preise, Zeiten und Bedingungen geprüft",s1b:"Abwägungen verständlich erklärt",s1c:"Mit Quellen, ohne Raten",s2Title:"Alltagsroutinen",s2Text:"E-Mails, Kalender, Listen, Belege, Erinnerungen und Familiennachrichten — regelmäßig als kurze Übersicht.",s2a:"Wichtiges geht nicht unter",s2b:"Offene Punkte an einem Ort gesammelt",s2c:"Nichts wird ohne dich gelöscht oder gesendet",s3Title:"Gebraucht verkaufen",s3Text:"Dinge zu Hause zu verkaufen? Du fotografierst nur. KI hilft bei Beschreibung, Preis und Anzeigentext und kann innerhalb der vom Eigentümer gesetzten Grenzen verhandeln. Jedes Angebot benachrichtigt den Eigentümer, der jederzeit verfolgen, abschließen oder eingreifen kann.",s3a:"Anzeigenentwürfe auf Chinesisch, Englisch & Deutsch",s3b:"Faire Preisspanne mit Begründung",s3c:"Veröffentlicht und beantwortet erst nach deinem Okay",howEyebrow:"So funktioniert es",howTitle:"KI bereitet vor. Du entscheidest.",step1Title:"Sagen",step1Text:"Auf Chinesisch, Englisch oder Deutsch — per Text, Sprache oder Foto.",step2Title:"Vorbereiten",step2Text:"KI sucht, ordnet und berechnet Optionen oder Entwürfe.",step3Title:"Du gibst frei",step3Text:"Bevor etwas gesendet, inseriert, bezahlt oder gelöscht wird.",step4Title:"Dranbleiben",step4Text:"Antworten und Fristen werden verfolgt, bis es wirklich erledigt ist.",sellEyebrow:"Verkaufsassistent · Demo",sellTitle:"Fotografieren. Anzeigenentwurf erhalten.",sellLead:"Diese Vorschau erstellt den Entwurf nur in deinem Browser; dein Foto wird nicht hochgeladen. Eine Vollversion kann KI-Erkennung, Marktpreis-Recherche und Plattform-Posting ergänzen.",photoLabel:"Foto des Gegenstands",itemLabel:"Name des Gegenstands",itemPh:"z. B. Kinderfahrrad",conditionLabel:"Zustand",condGood:"Gut, normale Gebrauchsspuren",condLikeNew:"Wie neu",condUsed:"Sichtbare Gebrauchsspuren, voll funktionsfähig",priceLabel:"Wunschpreis (€, optional)",cityLabel:"Abholort (nur Stadt/Stadtteil)",makeDraft:"Dreisprachigen Entwurf erstellen",sellPrivacy:"Keine vollständige Adresse, Telefonnummer oder Zahlungsdaten in eine öffentliche Anzeige. Übergabe und Zahlung bestätigst du.",draftTitle:"Anzeigenentwurf",draftEmpty:"Formular ausfüllen — hier erscheinen Entwürfe auf Chinesisch, Englisch und Deutsch.",copy:"Entwurf kopieren",wishEyebrow:"Deine Wunschliste",wishTitle:"Was wolltest du schon lange tun, hattest aber nie Zeit?",wishLead:"Nenne nur eine Sache. Je konkreter, desto klarer wird, wie weit KI sie zuerst bringen kann.",wishTypeLabel:"Art",wishFind:"Für mich finden / vergleichen",wishRoutine:"Routine automatisieren",wishSell:"Gebrauchte Dinge verkaufen",wishOther:"Etwas anderes",wishTextLabel:"Was würdest du abgeben?",wishPh:"z. B. Hilf mir, Dinge zu Hause zu verkaufen — ich möchte nur fotografieren …",sendWish:"Per E-Mail an Roger",wishNote:"Das öffnet dein Mailprogramm zur Prüfung vor dem Senden. Die Website selbst speichert nichts.",principlesEyebrow:"Prinzipien",principlesTitle:"Zeit sparen. Menschliches Urteil behalten.",p1Title:"Freigabe vor Handlung",p1Text:"KI verhandelt nie unter der gesetzten Untergrenze und gibt keine Adresse oder Zahlungsdaten weiter; jedes Angebot benachrichtigt den Eigentümer, der jederzeit abschließen oder eingreifen kann.",p2Title:"Minimale Daten",p2Text:"Nur, was die Aufgabe braucht. Private Adressen und Zahlungsdaten bleiben privat.",p3Title:"Prüfbare Ergebnisse",p3Text:"Preise, Quellen, Entwürfe und Fortschritt sind sichtbar — du weißt, was die KI getan hat.",footer:"中文 / English / Deutsch — Kleinarbeit an die KI, Zeit zurück an die Menschen."}
-};
-let lang=localStorage.getItem('lang')||'zh';
-function setLang(next){lang=next;localStorage.setItem('lang',lang);document.documentElement.lang=lang==='zh'?'zh-Hant':lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(v)el.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=T[lang][el.dataset.i18nPh];if(v)el.placeholder=v});document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));}
-document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-setLang(lang);
-const photo=document.getElementById('photo'),preview=document.getElementById('photoPreview');
-photo.addEventListener('change',()=>{const f=photo.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block';});
-const cond={good:{zh:'良好，正常使用痕跡',en:'Good, normal signs of use',de:'Gut, normale Gebrauchsspuren'},likeNew:{zh:'近全新',en:'Like new',de:'Wie neu'},used:{zh:'有明顯使用痕跡，功能正常',en:'Visible signs of use, fully working',de:'Sichtbare Gebrauchsspuren, voll funktionsfähig'}};
-document.getElementById('sellForm').addEventListener('submit',e=>{e.preventDefault();const item=document.getElementById('item').value.trim()||'—',c=document.getElementById('condition').value,price=document.getElementById('price').value.trim(),city=document.getElementById('city').value.trim()||'Bremen';const p=price?`€${price}`:'';
-document.getElementById('draft').textContent=
-`\n${item} ${p}\n狀況：${cond[c].zh}。\n取貨：${city} 面交，時間私訊約定。誠意買家可小議，請勿直接留下電話或完整地址。\n\n\n${item} ${p}\nCondition: ${cond[c].en}.\nPickup in ${city} by arrangement. Reasonable offers welcome; please do not post your phone number or full address publicly.\n\n\n${item} ${p}\nZustand: ${cond[c].de}.\nAbholung in ${city} nach Absprache. Faire Angebote willkommen; bitte keine Telefonnummer oder vollständige Adresse öffentlich posten.`;});
-document.getElementById('copyDraft').addEventListener('click',async()=>{await navigator.clipboard.writeText(document.getElementById('draft').textContent);});
-document.getElementById('wishForm').addEventListener('submit',e=>{e.preventDefault();const type=document.getElementById('wishType').value,text=document.getElementById('wishText').value.trim();const subject=encodeURIComponent(`[${type}] `+(lang==='de'?'Was ich abgeben würde':lang==='en'?'What I would delegate':'我想交辦的事'));const body=encodeURIComponent(text+'\n\n— ');location.href=`mailto:c.roger.wu@gmail.com?subject=${subject}&body=${body}`;});
-
-Object.assign(T.zh,{loginNav:"登入共同編輯",showEyebrow:"對外展示",showTitle:"公開展示，AI 議價、本人掌控",showLead:"訪客只看得到已公開的物品。買家出價後 AI 在本人設定的底線內回覆，每一則都通知本人；本人隨時可追蹤、落槌成交或介入接手。",wsEyebrow:"登入＋邀請碼",wsTitle:"共同編輯工作區",wsLead:"和 Familienbudget 一樣：先登入，再用邀請碼加入共同空間。成員可以一起新增、修改物品與交辦事項；未公開的草稿和內部備註，訪客看不到。",lockedTitle:"預覽版登入示範",lockedNote:"這是本機示範閘門，不是真正的安全登入。正式版會接 Google 登入、邀請碼與資料庫權限規則；沒有加入共同空間的人，即使登入也看不到內容。",inviteLabel:"邀請碼",demoLogin:"以示範身分登入並加入",editTitle:"新增／編輯物品",fTitle:"物品名稱",fPrice:"展示價格（€）",fCity:"取貨城市／區域",fOwner:"物品本人",fEmail:"本人聯絡 Email（公開聯繫用）",fStatus:"狀態",stDraft:"草稿",stReview:"待確認",stPublished:"已公開展示",stSold:"已售出",fNotes:"內部備註（不公開）",saveItem:"儲存",newItem:"新增另一件",itemsTitle:"共同編輯清單",itemsNote:"預覽資料只存在這台裝置的瀏覽器。正式版會即時同步給受邀成員，並記錄誰修改了什麼。",contactOwner:"出價議價",pickup:"取貨",owner:"本人",edit:"編輯",del:"刪除",demoItem1:"示範：兒童腳踏車",demoItem2:"示範：書桌（草稿，未公開）"});
-Object.assign(T.en,{loginNav:"Sign in to co-edit",showEyebrow:"Public showcase",showTitle:"Public showcase. AI negotiates, owner in control.",showLead:"Visitors only see published items. When a buyer offers, AI replies within the owner's limits and every message notifies the owner, who can track, close the deal, or step in at any time.",wsEyebrow:"Sign-in + invite code",wsTitle:"Shared editing workspace",wsLead:"Like Familienbudget: sign in first, then join the shared space with an invite code. Members co-edit items and tasks; drafts and internal notes stay invisible to visitors.",lockedTitle:"Preview sign-in demo",lockedNote:"This is a local demo gate, not real secure sign-in. The live version will use Google sign-in, invite codes and database rules; people outside the shared space see nothing, even when signed in.",inviteLabel:"Invite code",demoLogin:"Sign in as demo and join",editTitle:"Add / edit item",fTitle:"Item name",fPrice:"Showcase price (€)",fCity:"Pickup city / area",fOwner:"Owner",fEmail:"Owner contact email (public)",fStatus:"Status",stDraft:"Draft",stReview:"Needs review",stPublished:"Published",stSold:"Sold",fNotes:"Internal notes (not public)",saveItem:"Save",newItem:"Add another",itemsTitle:"Shared item list",itemsNote:"Preview data stays in this browser. The live version syncs to invited members and records who changed what.",contactOwner:"Make an offer",pickup:"Pickup",owner:"Owner",edit:"Edit",del:"Delete",demoItem1:"Demo: children's bicycle",demoItem2:"Demo: desk (draft, not public)"});
-Object.assign(T.de,{loginNav:"Anmelden & mitbearbeiten",showEyebrow:"Öffentliche Ausstellung",showTitle:"Öffentlich zeigen. KI verhandelt, Eigentümer steuert.",showLead:"Besucher sehen nur veröffentlichte Gegenstände. Bei einem Angebot antwortet die KI innerhalb der gesetzten Grenzen, jede Nachricht benachrichtigt den Eigentümer, der jederzeit verfolgen, abschließen oder eingreifen kann.",wsEyebrow:"Anmeldung + Einladungscode",wsTitle:"Gemeinsamer Arbeitsbereich",wsLead:"Wie bei Familienbudget: zuerst anmelden, dann mit Einladungscode dem gemeinsamen Bereich beitreten. Mitglieder bearbeiten Gegenstände und Aufgaben gemeinsam; Entwürfe und interne Notizen bleiben für Besucher unsichtbar.",lockedTitle:"Vorschau-Anmeldung",lockedNote:"Das ist ein lokales Demo-Tor, keine echte sichere Anmeldung. Die Live-Version nutzt Google-Anmeldung, Einladungscodes und Datenbankregeln; Personen außerhalb des gemeinsamen Bereichs sehen nichts, auch wenn sie angemeldet sind.",inviteLabel:"Einladungscode",demoLogin:"Als Demo anmelden und beitreten",editTitle:"Gegenstand hinzufügen / bearbeiten",fTitle:"Name",fPrice:"Ausstellungspreis (€)",fCity:"Abholstadt / Stadtteil",fOwner:"Eigentümer/in",fEmail:"Kontakt-E-Mail (öffentlich)",fStatus:"Status",stDraft:"Entwurf",stReview:"Zu prüfen",stPublished:"Veröffentlicht",stSold:"Verkauft",fNotes:"Interne Notizen (nicht öffentlich)",saveItem:"Speichern",newItem:"Weiteren hinzufügen",itemsTitle:"Gemeinsame Liste",itemsNote:"Vorschaudaten bleiben in diesem Browser. Die Live-Version synchronisiert für eingeladene Mitglieder und protokolliert Änderungen.",contactOwner:"Angebot machen",pickup:"Abholung",owner:"Eigentümer/in",edit:"Bearbeiten",del:"Löschen",demoItem1:"Demo: Kinderfahrrad",demoItem2:"Demo: Schreibtisch (Entwurf, nicht öffentlich)"});
-setLang(lang);
-const seedItems=[{id:'demo1',titleKey:'demoItem1',title:'',price:'45',city:'Bremen',owner:'Roger',email:'c.roger.wu@gmail.com',status:'published',notes:''},{id:'demo2',titleKey:'demoItem2',title:'',price:'30',city:'Bremen',owner:'Roger',email:'c.roger.wu@gmail.com',status:'draft',notes:'Internal only'}];
-let items=JSON.parse(localStorage.getItem('showcaseItems')||'null')||seedItems;
-const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function itemTitle(i){return i.title||T[lang][i.titleKey]||'—'}
-function renderItems(){
- document.getElementById('publicListings').innerHTML=items.filter(i=>i.status==='published').map(i=>`<article class="listing"><span class="badge">${esc(i.city)}</span><h3>${esc(itemTitle(i))}</h3><div class="price">${i.price?'€'+esc(i.price):''}</div><p class="meta">${T[lang].owner}: ${esc(i.owner)}<br>${T[lang].pickup}: ${esc(i.city)}</p><a class="btn primary" href="mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent(itemTitle(i))}">${T[lang].contactOwner}</a></article>`).join('');
- document.getElementById('itemList').innerHTML=items.map(i=>`<div class="item-row"><div><strong>${esc(itemTitle(i))}</strong><small>${esc(i.status)} · ${i.price?'€'+esc(i.price):''} · ${esc(i.owner)} · ${esc(i.city)}</small></div><div class="row-actions"><button class="small-btn" data-edit="${i.id}">${T[lang].edit}</button><button class="small-btn" data-del="${i.id}">${T[lang].del}</button></div></div>`).join('');
- localStorage.setItem('showcaseItems',JSON.stringify(items));
-}
-renderItems();
-window.__setItems=arr=>{items=arr;renderItems();};
-window.__unlockWorkspace=unlock;
-document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setTimeout(renderItems,0)));
-function unlock(){document.getElementById('lockedPanel').style.display='none';document.getElementById('workspacePanel').classList.add('open');sessionStorage.setItem('demoUnlocked','1');}
-if(sessionStorage.getItem('demoUnlocked'))unlock();
-document.getElementById('demoLogin').addEventListener('click',()=>{if(window.__cloudMode&&window.cloudLogin)window.cloudLogin();else unlock();});
-document.getElementById('itemForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('itemId').value||('i'+Date.now());const data={id,title:document.getElementById('fTitle').value.trim(),price:document.getElementById('fPrice').value.trim(),floor:document.getElementById('fFloor').value.trim(),city:document.getElementById('fCity').value.trim(),owner:document.getElementById('fOwner').value.trim(),email:document.getElementById('fEmail').value.trim(),status:document.getElementById('fStatus').value,notes:document.getElementById('fNotes').value.trim()};const ix=items.findIndex(i=>i.id===id);if(ix>=0)items[ix]={...items[ix],...data,titleKey:''};else items.unshift(data);renderItems();if(window.__cloudMode&&window.cloudSave)window.cloudSave(data);e.target.reset();document.getElementById('itemId').value='';});
-document.getElementById('resetItem').addEventListener('click',()=>{document.getElementById('itemForm').reset();document.getElementById('itemId').value='';});
-document.getElementById('itemList').addEventListener('click',e=>{const ed=e.target.dataset.edit,del=e.target.dataset.del;if(ed){const i=items.find(x=>x.id===ed);document.getElementById('itemId').value=i.id;document.getElementById('fTitle').value=itemTitle(i);document.getElementById('fPrice').value=i.price;document.getElementById('fFloor').value=i.floor||'';document.getElementById('fCity').value=i.city;document.getElementById('fOwner').value=i.owner;document.getElementById('fEmail').value=i.email;document.getElementById('fStatus').value=i.status;document.getElementById('fNotes').value=i.notes||'';}if(del){items=items.filter(x=>x.id!==del);renderItems();if(window.__cloudMode&&window.cloudDelete)window.cloudDelete(del);}});
-
-</script>
-<script>
-Object.assign(T.zh,{fFloor:"AI 議價底線（€，不公開）",negEyebrow:"AI 議價 · 本人追蹤",negTitle:"AI 先談，本人隨時落槌或介入",negLead:"買家出價後，AI 只在本人設定的底線內回覆，絕不透露底線、地址或付款資料。每一則出價與回覆都通知本人；本人在工作區追蹤所有議價串，隨時可以落槌成交、暫停 AI 或接手親自談。",offerTitle:"買家出價（示範）",offerItem:"物品",offerPrice:"出價（€）",offerName:"你的稱呼",offerMsg:"訊息",sendOffer:"送出出價",inboxTitle:"本人議價追蹤（示範）",inboxNote:"正式版每則出價會即時通知本人（Email／訊息），這裡是追蹤與落槌／介入的操作台。",notifyTitle:"本人通知紀錄",hammer:"落槌成交",takeover:"介入接手",pauseAI:"暫停 AI",resumeAI:"AI 繼續",stNegotiating:"AI 議價中",stOwner:"本人接手",stPaused:"AI 已暫停",stClosed:"已落槌成交",aiReplyAccept:"這個價格可以，我已通知本人確認落槌，請稍等本人回覆取貨方式。",aiReplyCounter:"謝謝出價。接近一點可以嗎？如果能到 €{x}，我馬上通知本人確認。",aiReplyLow:"謝謝你的興趣，這個價格離展示價有點遠。若能提高到 €{x} 附近，我們可以繼續談。",notified:"已通知本人：{item} 收到出價 €{offer}"});
-Object.assign(T.en,{fFloor:"AI negotiation floor (€, private)",negEyebrow:"AI negotiation · Owner tracking",negTitle:"AI talks first. Owner closes or steps in.",negLead:"When a buyer offers, AI replies only within the owner's floor and never reveals the floor, address or payment details. Every offer and reply notifies the owner, who tracks all threads and can close the deal, pause AI, or take over personally at any time.",offerTitle:"Buyer offer (demo)",offerItem:"Item",offerPrice:"Your offer (€)",offerName:"Your name",offerMsg:"Message",sendOffer:"Send offer",inboxTitle:"Owner negotiation tracker (demo)",inboxNote:"In the live version every offer notifies the owner immediately (email/message); this is the console to track, close, or step in.",notifyTitle:"Owner notifications",hammer:"Close deal",takeover:"Step in",pauseAI:"Pause AI",resumeAI:"Resume AI",stNegotiating:"AI negotiating",stOwner:"Owner took over",stPaused:"AI paused",stClosed:"Deal closed",aiReplyAccept:"That price works. I have notified the owner to confirm and arrange pickup.",aiReplyCounter:"Thanks for the offer. Could you come a little closer? At €{x} I can notify the owner to confirm right away.",aiReplyLow:"Thanks for your interest; that is a bit far from the asking price. Around €{x} we could keep talking.",notified:"Owner notified: {item} received an offer of €{offer}"});
-Object.assign(T.de,{fFloor:"KI-Verhandlungsgrenze (€, privat)",negEyebrow:"KI-Verhandlung · Eigentümer verfolgt",negTitle:"KI spricht zuerst. Eigentümer schließt ab oder greift ein.",negLead:"Bei einem Angebot antwortet die KI nur innerhalb der gesetzten Untergrenze und verrät nie Grenze, Adresse oder Zahlungsdaten. Jedes Angebot und jede Antwort benachrichtigt den Eigentümer, der alle Verläufe verfolgt und jederzeit abschließen, KI pausieren oder persönlich übernehmen kann.",offerTitle:"Käuferangebot (Demo)",offerItem:"Gegenstand",offerPrice:"Dein Angebot (€)",offerName:"Dein Name",offerMsg:"Nachricht",sendOffer:"Angebot senden",inboxTitle:"Verhandlungs-Tracker (Demo)",inboxNote:"In der Live-Version benachrichtigt jedes Angebot den Eigentümer sofort (E-Mail/Nachricht); hier wird verfolgt, abgeschlossen oder eingegriffen.",notifyTitle:"Benachrichtigungen",hammer:"Abschließen",takeover:"Eingreifen",pauseAI:"KI pausieren",resumeAI:"KI fortsetzen",stNegotiating:"KI verhandelt",stOwner:"Eigentümer übernommen",stPaused:"KI pausiert",stClosed:"Abgeschlossen",aiReplyAccept:"Dieser Preis passt. Ich habe den Eigentümer benachrichtigt, um zu bestätigen und die Abholung zu klären.",aiReplyCounter:"Danke für das Angebot. Geht es etwas näher? Bei €{x} kann ich den Eigentümer sofort zur Bestätigung benachrichtigen.",aiReplyLow:"Danke für das Interesse; das ist etwas weit vom Preis entfernt. Um €{x} könnten wir weiter sprechen.",notified:"Eigentümer benachrichtigt: {item} erhielt ein Angebot von €{offer}"});
-setLang(lang);
-let threads=JSON.parse(localStorage.getItem('negThreads')||'[]');
-let notifications=JSON.parse(localStorage.getItem('negNotify')||'[]');
-function renderOfferItems(){const sel=document.getElementById('offerItem');sel.innerHTML=items.filter(i=>i.status==='published').map(i=>`<option value="${i.id}">${esc(itemTitle(i))} · €${esc(i.price)}</option>`).join('');}
-function threadStatus(t){return {negotiating:T[lang].stNegotiating,owner:T[lang].stOwner,paused:T[lang].stPaused,closed:T[lang].stClosed}[t.status]||t.status}
-function renderThreads(){
- renderOfferItems();
- document.getElementById('threadList').innerHTML=threads.map(t=>`<div class="item-row"><div><strong>${esc(t.itemTitle)} · €${esc(t.offer)}</strong><small>${esc(t.buyer)} · ${threadStatus(t)}<br>${esc(t.aiReply)}</small></div><div class="row-actions">${t.status!=='closed'?`<button class="small-btn" data-hammer="${t.id}">${T[lang].hammer}</button><button class="small-btn" data-takeover="${t.id}">${T[lang].takeover}</button><button class="small-btn" data-pause="${t.id}">${t.status==='paused'?T[lang].resumeAI:T[lang].pauseAI}</button>`:''}</div></div>`).join('');
- document.getElementById('notifyList').innerHTML=notifications.slice(-6).reverse().map(n=>`<div>🔔 ${esc(n)}</div>`).join('');
- localStorage.setItem('negThreads',JSON.stringify(threads));localStorage.setItem('negNotify',JSON.stringify(notifications));
-}
-renderThreads();
-document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setTimeout(renderThreads,0)));
-document.getElementById('offerForm').addEventListener('submit',e=>{e.preventDefault();
- const item=items.find(i=>i.id===document.getElementById('offerItem').value);if(!item)return;
- const offer=parseFloat(document.getElementById('offerPrice').value)||0;
- const price=parseFloat(item.price)||0;
- const floor=parseFloat(item.floor)||price*0.85;
- let reply;
- if(offer>=floor)reply=T[lang].aiReplyAccept;
- else if(offer>=floor*0.9)reply=T[lang].aiReplyCounter.replace('{x}',Math.ceil(floor));
- else reply=T[lang].aiReplyLow.replace('{x}',Math.ceil(price*0.9));
- const t={id:'t'+Date.now(),itemId:item.id,itemTitle:itemTitle(item),offer:String(offer),buyer:document.getElementById('offerName').value.trim()||'—',msg:document.getElementById('offerMsg').value.trim(),aiReply:reply,status:'negotiating'};
- threads.unshift(t);
- notifications.push(T[lang].notified.replace('{item}',t.itemTitle).replace('{offer}',offer));
- document.getElementById('offerReply').textContent=reply;
- renderThreads();});
-document.getElementById('threadList').addEventListener('click',e=>{
- const map={hammer:'closed',takeover:'owner',pause:null};
- for(const k of Object.keys(map)){
-  const id=e.target.dataset[k];
-  if(!id) continue;
-  const t=threads.find(x=>x.id===id);
-  if(!t) continue;
-  t.status=(k==='pause')?(t.status==='paused'?'negotiating':'paused'):map[k];
-  renderThreads();
- }
-});
-</script>
+<footer><div class="wrap"><strong data-i18n="brand">贖回光陰</strong> · Roger Wu · Bremen<br>
+<span data-i18n="footer"></span><br>
+<a href="./index.html" data-i18n="navTopic"></a> · <a href="./shop.html" data-i18n="navShop"></a> · <a href="./workspace.html" data-i18n="navWorkspace"></a>
+</div></footer>
+<script src="./i18n.js"></script><script src="./shared.js"></script>
 <script type="module" src="./firebase-sync.js"></script>
-</body>
-</html>
+</body></html>

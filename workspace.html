@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共同編輯 Workspace · 贖回光陰</title><meta name="description" content="登入＋邀請碼共同編輯與議價追蹤（私人工作區）。">
+<link rel="stylesheet" href="./styles.css"></head><body>
+<header><div class="wrap"><nav>
+<div class="brand"><span data-i18n="brand">贖回光陰</span><small>Roger Wu · Bremen · 中文 / English / Deutsch</small></div>
+<div class="main-nav"><a href="index.html" data-i18n="navTopic" class=""></a><a href="shop.html" data-i18n="navShop" class=""></a><a href="workspace.html" data-i18n="navWorkspace" class="active"></a></div>
+<div class="langs"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+</nav></div></header>
+<main>
+<div class="wrap page-hero">
+<div class="eyebrow" data-i18n="wsEyebrow"></div>
+<h1 data-i18n="wsTitle"></h1><p class="lead" data-i18n="wsLead"></p>
+<p class="small" data-i18n="wsNote"></p>
+<p class="small" id="cloudStatus"></p>
+<div class="locked" id="lockedPanel">
+<h3 data-i18n="lockedTitle"></h3><p class="small" data-i18n="lockedNote"></p>
+<label data-i18n="inviteLabel"></label><input id="inviteCode" placeholder="DEMO-2026">
+<div class="actions"><button class="btn primary" id="demoLogin" type="button" data-i18n="demoLogin"></button></div>
+</div>
+<div class="workspace" id="workspacePanel">
+<div class="split">
+<form class="panel" id="itemForm"><h3 data-i18n="editTitle"></h3>
+<input type="hidden" id="itemId">
+<label data-i18n="fTitle"></label><input id="fTitle" required>
+<label data-i18n="fPrice"></label><input id="fPrice" inputmode="decimal">
+<label data-i18n="fFloor"></label><input id="fFloor" inputmode="decimal">
+<label data-i18n="conditionLabel"></label><select id="fCondition">
+<option value="good" data-i18n="condGood"></option><option value="likeNew" data-i18n="condLikeNew"></option>
+<option value="used" data-i18n="condUsed"></option></select>
+<label>Photo URL</label><input id="fPhotoUrl" placeholder="https://…">
+<label data-i18n="fCity"></label><input id="fCity" placeholder="Bremen">
+<label data-i18n="fOwner"></label><input id="fOwner" placeholder="Roger">
+<label data-i18n="fEmail"></label><input id="fEmail" type="email" placeholder="c.roger.wu@gmail.com">
+<label data-i18n="fStatus"></label><select id="fStatus">
+<option value="draft" data-i18n="stDraft"></option><option value="review" data-i18n="stReview"></option>
+<option value="published" data-i18n="stPublished"></option><option value="sold" data-i18n="stSold"></option></select>
+<label data-i18n="fNotes"></label><textarea id="fNotes"></textarea>
+<div class="actions"><button class="btn primary" type="submit" data-i18n="saveItem"></button>
+<button class="btn ghost" type="button" id="resetItem" data-i18n="newItem"></button>
+<a class="btn ghost" href="./shop.html" data-i18n="toShop"></a></div></form>
+<div>
+<div class="panel"><h3 data-i18n="itemsTitle"></h3><p class="small" data-i18n="itemsNote"></p>
+<div id="itemList"></div></div>
+<div class="panel" style="margin-top:20px"><h3 data-i18n="inboxTitle"></h3>
+<p class="small" data-i18n="inboxNote"></p><div id="threadList"></div>
+<h3 data-i18n="notifyTitle"></h3><div id="notifyList" class="small"></div></div>
+</div></div>
+
+<section id="secondhand"><div class="section-head">
+<div class="eyebrow" data-i18n="sellEyebrow"></div><h2 data-i18n="sellTitle"></h2>
+<p data-i18n="sellLead"></p></div>
+<div class="split">
+<form class="panel" id="sellForm">
+<label data-i18n="photoLabel"></label><input id="photo" type="file" accept="image/*">
+<img id="photoPreview" class="photo-preview" alt="">
+<label data-i18n="itemLabel"></label><input id="item" data-i18n-ph="itemPh">
+<label data-i18n="conditionLabel"></label><select id="condition">
+<option value="good" data-i18n="condGood"></option><option value="likeNew" data-i18n="condLikeNew"></option>
+<option value="used" data-i18n="condUsed"></option></select>
+<label data-i18n="priceLabel"></label><input id="price" inputmode="decimal" placeholder="45">
+<label data-i18n="cityLabel"></label><input id="city" placeholder="Bremen">
+<div class="actions"><button class="btn primary" type="submit" data-i18n="makeDraft"></button></div>
+<p class="small" data-i18n="sellPrivacy"></p></form>
+<div class="panel"><h3 data-i18n="draftTitle"></h3>
+<div id="draft" class="output" data-i18n="draftEmpty"></div>
+<div class="actions"><button class="btn ghost" id="copyDraft" type="button" data-i18n="copy"></button></div></div>
+</div></section>
+</div></div>
+</main>
+<footer><div class="wrap"><strong data-i18n="brand">贖回光陰</strong> · Roger Wu · Bremen<br>
+<span data-i18n="footer"></span><br>
+<a href="./index.html" data-i18n="navTopic"></a> · <a href="./shop.html" data-i18n="navShop"></a> · <a href="./workspace.html" data-i18n="navWorkspace"></a>
+</div></footer>
+<script src="./i18n.js"></script><script src="./shared.js"></script>
+<script type="module" src="./firebase-sync.js"></script>
+</body></html>

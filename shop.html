@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二手出清 Second-hand · 贖回光陰</title><meta name="description" content="二手出清公開展示：出價後 AI 在本人底線內議價，本人即時收到通知、隨時落槌或介入。"><meta property="og:title" content="二手出清 · 贖回光陰"><meta property="og:description" content="家裡用不到的好東西，找下一個主人。出價議價，本人即時通知。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="./styles.css"></head><body>
+<header><div class="wrap"><nav>
+<div class="brand"><span data-i18n="brand">贖回光陰</span><small>Roger Wu · Bremen · 中文 / English / Deutsch</small></div>
+<div class="main-nav"><a href="index.html" data-i18n="navTopic" class=""></a><a href="shop.html" data-i18n="navShop" class="active"></a><a href="workspace.html" data-i18n="navWorkspace" class=""></a></div>
+<div class="langs"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+</nav></div></header>
+<main>
+<div class="wrap page-hero">
+<div class="eyebrow" data-i18n="shopEyebrow"></div>
+<h1 data-i18n="shopTitle"></h1><p class="lead" data-i18n="shopLead"></p>
+<div class="actions"><button class="btn primary" id="shareBtn" data-i18n="sharePage"></button>
+<a class="btn ghost" href="./index.html" data-i18n="navTopic"></a></div>
+<div class="shop-toolbar">
+<input type="search" id="shopSearch" data-i18n-ph="searchPh">
+<select id="shopSort"><option value="new" data-i18n="sortNew"></option>
+<option value="low" data-i18n="sortLow"></option><option value="high" data-i18n="sortHigh"></option></select>
+</div>
+<div id="shopGrid" class="shop-grid"></div>
+<div class="trust">
+<div class="card"><h3 data-i18n="trust1Title"></h3><p data-i18n="trust1Text"></p></div>
+<div class="card"><h3 data-i18n="trust2Title"></h3><p data-i18n="trust2Text"></p></div>
+<div class="card"><h3 data-i18n="trust3Title"></h3><p data-i18n="trust3Text"></p></div>
+</div></div>
+
+<section id="negotiate"><div class="wrap">
+<div class="section-head"><div class="eyebrow" data-i18n="negEyebrow"></div>
+<h2 data-i18n="negTitle"></h2><p data-i18n="negLead"></p></div>
+<form class="panel" id="offerForm"><h3 data-i18n="offerTitle"></h3>
+<label data-i18n="offerItem"></label><select id="offerItem"></select>
+<label data-i18n="offerPrice"></label><input id="offerPrice" inputmode="decimal" required>
+<label data-i18n="offerName"></label><input id="offerName" placeholder="Alex">
+<label data-i18n="offerMsg"></label><textarea id="offerMsg"></textarea>
+<div class="actions"><button class="btn primary" type="submit" data-i18n="sendOffer"></button></div>
+<p class="small" id="offerReply"></p></form>
+</div></section>
+</main>
+<footer><div class="wrap"><strong data-i18n="brand">贖回光陰</strong> · Roger Wu · Bremen<br>
+<span data-i18n="footer"></span><br>
+<a href="./index.html" data-i18n="navTopic"></a> · <a href="./shop.html" data-i18n="navShop"></a> · <a href="./workspace.html" data-i18n="navWorkspace"></a>
+</div></footer>
+<script src="./i18n.js"></script><script src="./shared.js"></script>
+<script type="module" src="./firebase-sync.js"></script>
+</body></html>
