@@ -1,3 +1,2 @@
-// AI listing worker endpoint (Cloudflare Worker, see worker/ai-worker.js).
-// Empty = local template generation only.
-window.AI_ENDPOINT = "";
+// AI listing worker endpoint (Cloudflare Worker showcase-ai, see worker/ai-worker.js).
+window.AI_ENDPOINT = "https://showcase-ai.wu1484741111.workers.dev";
