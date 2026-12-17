@@ -30,6 +30,10 @@
 <option value="good" data-i18n="condGood"></option><option value="likeNew" data-i18n="condLikeNew"></option>
 <option value="used" data-i18n="condUsed"></option></select>
 <label>Photo URL</label><input id="fPhotoUrl" placeholder="https://…">
+<label data-i18n="photoLabel"></label><input id="fPhotoFile" type="file" accept="image/*">
+<label data-i18n="fDesc"></label><textarea id="fDesc"></textarea>
+<div class="actions"><button class="btn primary" type="button" id="aiGen" data-i18n="aiGen"></button></div>
+<p class="small" id="aiGenStatus"></p>
 <label data-i18n="fCity"></label><input id="fCity" placeholder="Bremen">
 <label data-i18n="fOwner"></label><input id="fOwner" placeholder="Roger">
 <label data-i18n="fEmail"></label><input id="fEmail" type="email" placeholder="c.roger.wu@gmail.com">
@@ -39,7 +43,19 @@
 <label data-i18n="fNotes"></label><textarea id="fNotes"></textarea>
 <div class="actions"><button class="btn primary" type="submit" data-i18n="saveItem"></button>
 <button class="btn ghost" type="button" id="resetItem" data-i18n="newItem"></button>
-<a class="btn ghost" href="./shop.html" data-i18n="toShop"></a></div></form>
+<a class="btn ghost" href="./shop.html" data-i18n="toShop"></a></div>
+<div class="panel" style="margin-top:16px"><h3 data-i18n="publishTitle"></h3>
+<p class="small" data-i18n="publishNote"></p>
+<div class="actions">
+<button class="btn primary" type="button" id="publishBtn" data-i18n="publishShop"></button>
+<button class="btn ghost" type="button" data-share="whatsapp">WhatsApp</button>
+<button class="btn ghost" type="button" data-share="telegram">Telegram</button>
+<button class="btn ghost" type="button" data-share="facebook">Facebook</button>
+<button class="btn ghost" type="button" data-share="copy" data-i18n="copyPack"></button>
+<button class="btn ghost" type="button" data-share="kleinanzeigen">Kleinanzeigen</button>
+<button class="btn ghost" type="button" data-share="ebay">eBay</button>
+<button class="btn ghost" type="button" data-share="marketplace">FB Marketplace</button>
+</div></div></form>
 <div>
 <div class="panel"><h3 data-i18n="itemsTitle"></h3><p class="small" data-i18n="itemsNote"></p>
 <div id="itemList"></div></div>
@@ -73,6 +89,6 @@
 <span data-i18n="footer"></span><br>
 <a href="./index.html" data-i18n="navTopic"></a> · <a href="./shop.html" data-i18n="navShop"></a> · <a href="./workspace.html" data-i18n="navWorkspace"></a>
 </div></footer>
-<script src="./i18n.js"></script><script src="./shared.js"></script>
+<script src="./ai-config.js"></script><script src="./i18n.js"></script><script src="./shared.js"></script>
 <script type="module" src="./firebase-sync.js"></script>
 </body></html>

@@ -2,9 +2,9 @@
 // index.html 贖回光陰 topic page (public)
 // shop.html 二手出清 showcase (public, shareable link)
 // workspace.html login + invite co-editing + negotiation tracker (private)
-Object.assign(T.zh,{brand:"贖回光陰",navTopic:"贖回光陰",navShop:"二手出清",navWorkspace:"共同編輯",shopEyebrow:"二手出清 · 公開展示",shopTitle:"二手出清",shopLead:"家裡用不到的好東西，找下一個主人。出價後 AI 在本人設定的底線內回覆，每一則都通知本人，本人隨時落槌或介入。取貨與付款與本人確認。",sharePage:"分享這一頁",searchPh:"搜尋物品…",sortNew:"最新上架",sortLow:"價格低到高",sortHigh:"價格高到低",emptyShop:"目前沒有符合的物品，晚點再來看看。",condition:"狀況",available:"可出價",trust1Title:"AI 議價、本人掌控",trust1Text:"出價即時通知本人，本人隨時落槌成交或親自介入，不會被 AI 擅自賣掉。",trust2Title:"底線不公開",trust2Text:"AI 絕不透露底線、住址或付款資料；面交地點與付款方式由本人確認。",trust3Title:"只管拍照上架",trust3Text:"賣家拍照，AI 協助描述、查價與三語刊登；買家只管出價等通知。",toShop:"看二手出清",toWorkspace:"進入共同編輯",topicNote:"這是主題頁：介紹「贖回光陰」與代理式 AI。二手物品請到出清頁，編輯與議價追蹤在工作區。",wsNote:"這是私人工作區，需要登入＋邀請碼。公開展示請分享二手出清頁，不要分享這一頁。"});
-Object.assign(T.en,{brand:"Redeem the Time",navTopic:"Redeem the Time",navShop:"Second-hand",navWorkspace:"Workspace",shopEyebrow:"Second-hand · Public showcase",shopTitle:"Second-hand finds",shopLead:"Good things from our home, looking for their next owner. Offer and AI replies within the owner's limits; every offer notifies the owner, who can close or step in anytime. Pickup and payment are confirmed with the owner.",sharePage:"Share this page",searchPh:"Search items…",sortNew:"Newest first",sortLow:"Price: low to high",sortHigh:"Price: high to low",emptyShop:"No matching items right now. Please check back later.",condition:"Condition",available:"Open to offers",trust1Title:"AI negotiates, owner in control",trust1Text:"Every offer notifies the owner instantly. Nothing is sold without the owner closing or stepping in.",trust2Title:"Floor stays private",trust2Text:"AI never reveals the floor, address or payment details; handover and payment are confirmed by the owner.",trust3Title:"Just take a photo",trust3Text:"Sellers photograph; AI helps describe, price and list in three languages. Buyers just offer and wait.",toShop:"Browse second-hand",toWorkspace:"Open workspace",topicNote:"This is the topic page: Redeem the Time and agentic AI. Items live on the second-hand page; editing and negotiation tracking live in the workspace.",wsNote:"Private workspace: sign-in + invite code required. Share the second-hand page publicly, not this one."});
-Object.assign(T.de,{brand:"Kauft die Zeit aus",navTopic:"Kauft die Zeit aus",navShop:"Gebraucht",navWorkspace:"Arbeitsbereich",shopEyebrow:"Gebraucht · Öffentliche Ausstellung",shopTitle:"Gebrauchte Schätze",shopLead:"Gute Dinge aus unserem Zuhause suchen neue Eigentümer. Angebot machen — die KI antwortet innerhalb der gesetzten Grenzen, jedes Angebot benachrichtigt den Eigentümer, der jederzeit abschließen oder eingreifen kann. Abholung und Zahlung werden mit dem Eigentümer geklärt.",sharePage:"Diese Seite teilen",searchPh:"Gegenstände suchen…",sortNew:"Neueste zuerst",sortLow:"Preis: niedrig bis hoch",sortHigh:"Preis: hoch bis niedrig",emptyShop:"Gerade keine passenden Gegenstände. Später wieder vorbeischauen.",condition:"Zustand",available:"Angebote offen",trust1Title:"KI verhandelt, Eigentümer steuert",trust1Text:"Jedes Angebot benachrichtigt den Eigentümer sofort. Verkauft wird nur mit seiner Bestätigung.",trust2Title:"Untergrenze bleibt privat",trust2Text:"Die KI verrät nie Grenze, Adresse oder Zahlungsdaten; Übergabe und Zahlung bestätigt der Eigentümer.",trust3Title:"Nur fotografieren",trust3Text:"Verkäufer fotografieren; KI hilft bei Beschreibung, Preis und dreisprachiger Anzeige. Käufer bieten nur an.",toShop:"Gebrauchtes ansehen",toWorkspace:"Arbeitsbereich öffnen",topicNote:"Dies ist die Themenseite: Kauft die Zeit aus und agentische KI. Gegenstände stehen auf der Gebraucht-Seite; Bearbeitung und Verhandlungs-Tracker im Arbeitsbereich.",wsNote:"Privater Arbeitsbereich: Anmeldung + Einladungscode nötig. Öffentlich die Gebraucht-Seite teilen, nicht diese."});
+Object.assign(T.zh,{fDesc:"公開描述（三語）",aiGen:"✨ AI 一鍵生成文案",publishTitle:"一鍵發布／分享",publishNote:"先發布到自己的出清頁，再一鍵分享到常用平台。Kleinanzeigen／eBay／Marketplace 沒有公開刊登 API，按下會複製刊登包並打開該平台刊登頁，貼上即可；WhatsApp／Telegram／Facebook 直接帶文字分享。",publishShop:"一鍵發布到出清頁",copyPack:"複製刊登包",aiLocal:"已用本機模板生成（AI worker 尚未連接，連接後可由照片自動辨識生成）。",aiDone:"AI 已生成，請檢查後發布。",aiNeedTitle:"先填物品名稱或選一張照片。",brand:"贖回光陰",navTopic:"贖回光陰",navShop:"二手出清",navWorkspace:"共同編輯",shopEyebrow:"二手出清 · 公開展示",shopTitle:"二手出清",shopLead:"家裡用不到的好東西，找下一個主人。出價後 AI 在本人設定的底線內回覆，每一則都通知本人，本人隨時落槌或介入。取貨與付款與本人確認。",sharePage:"分享這一頁",searchPh:"搜尋物品…",sortNew:"最新上架",sortLow:"價格低到高",sortHigh:"價格高到低",emptyShop:"目前沒有符合的物品，晚點再來看看。",condition:"狀況",available:"可出價",trust1Title:"AI 議價、本人掌控",trust1Text:"出價即時通知本人，本人隨時落槌成交或親自介入，不會被 AI 擅自賣掉。",trust2Title:"底線不公開",trust2Text:"AI 絕不透露底線、住址或付款資料；面交地點與付款方式由本人確認。",trust3Title:"只管拍照上架",trust3Text:"賣家拍照，AI 協助描述、查價與三語刊登；買家只管出價等通知。",toShop:"看二手出清",toWorkspace:"進入共同編輯",topicNote:"這是主題頁：介紹「贖回光陰」與代理式 AI。二手物品請到出清頁，編輯與議價追蹤在工作區。",wsNote:"這是私人工作區，需要登入＋邀請碼。公開展示請分享二手出清頁，不要分享這一頁。"});
+Object.assign(T.en,{fDesc:"Public description (trilingual)",aiGen:"✨ AI generate listing",publishTitle:"One-click publish / share",publishNote:"Publish to your own shop page first, then share to your usual platforms. Kleinanzeigen/eBay/Marketplace have no public posting API: the button copies the listing pack and opens their posting page to paste. WhatsApp/Telegram/Facebook share with text prefilled.",publishShop:"Publish to shop page",copyPack:"Copy listing pack",aiLocal:"Generated with the local template (AI worker not connected yet; once connected it generates from the photo).",aiDone:"AI draft ready — review, then publish.",aiNeedTitle:"Enter an item name or choose a photo first.",brand:"Redeem the Time",navTopic:"Redeem the Time",navShop:"Second-hand",navWorkspace:"Workspace",shopEyebrow:"Second-hand · Public showcase",shopTitle:"Second-hand finds",shopLead:"Good things from our home, looking for their next owner. Offer and AI replies within the owner's limits; every offer notifies the owner, who can close or step in anytime. Pickup and payment are confirmed with the owner.",sharePage:"Share this page",searchPh:"Search items…",sortNew:"Newest first",sortLow:"Price: low to high",sortHigh:"Price: high to low",emptyShop:"No matching items right now. Please check back later.",condition:"Condition",available:"Open to offers",trust1Title:"AI negotiates, owner in control",trust1Text:"Every offer notifies the owner instantly. Nothing is sold without the owner closing or stepping in.",trust2Title:"Floor stays private",trust2Text:"AI never reveals the floor, address or payment details; handover and payment are confirmed by the owner.",trust3Title:"Just take a photo",trust3Text:"Sellers photograph; AI helps describe, price and list in three languages. Buyers just offer and wait.",toShop:"Browse second-hand",toWorkspace:"Open workspace",topicNote:"This is the topic page: Redeem the Time and agentic AI. Items live on the second-hand page; editing and negotiation tracking live in the workspace.",wsNote:"Private workspace: sign-in + invite code required. Share the second-hand page publicly, not this one."});
+Object.assign(T.de,{fDesc:"Öffentliche Beschreibung (dreisprachig)",aiGen:"✨ KI-Anzeige generieren",publishTitle:"Ein-Klick veröffentlichen / teilen",publishNote:"Zuerst auf der eigenen Gebraucht-Seite veröffentlichen, dann auf übliche Plattformen teilen. Kleinanzeigen/eBay/Marketplace haben keine öffentliche Posting-API: Der Button kopiert das Anzeigenpaket und öffnet die Posting-Seite zum Einfügen. WhatsApp/Telegram/Facebook teilen mit vorgefülltem Text.",publishShop:"Auf Gebraucht-Seite veröffentlichen",copyPack:"Anzeigenpaket kopieren",aiLocal:"Mit lokaler Vorlage generiert (KI-Worker noch nicht verbunden; danach generiert er aus dem Foto).",aiDone:"KI-Entwurf fertig — prüfen und veröffentlichen.",aiNeedTitle:"Zuerst Name eingeben oder Foto wählen.",brand:"Kauft die Zeit aus",navTopic:"Kauft die Zeit aus",navShop:"Gebraucht",navWorkspace:"Arbeitsbereich",shopEyebrow:"Gebraucht · Öffentliche Ausstellung",shopTitle:"Gebrauchte Schätze",shopLead:"Gute Dinge aus unserem Zuhause suchen neue Eigentümer. Angebot machen — die KI antwortet innerhalb der gesetzten Grenzen, jedes Angebot benachrichtigt den Eigentümer, der jederzeit abschließen oder eingreifen kann. Abholung und Zahlung werden mit dem Eigentümer geklärt.",sharePage:"Diese Seite teilen",searchPh:"Gegenstände suchen…",sortNew:"Neueste zuerst",sortLow:"Preis: niedrig bis hoch",sortHigh:"Preis: hoch bis niedrig",emptyShop:"Gerade keine passenden Gegenstände. Später wieder vorbeischauen.",condition:"Zustand",available:"Angebote offen",trust1Title:"KI verhandelt, Eigentümer steuert",trust1Text:"Jedes Angebot benachrichtigt den Eigentümer sofort. Verkauft wird nur mit seiner Bestätigung.",trust2Title:"Untergrenze bleibt privat",trust2Text:"Die KI verrät nie Grenze, Adresse oder Zahlungsdaten; Übergabe und Zahlung bestätigt der Eigentümer.",trust3Title:"Nur fotografieren",trust3Text:"Verkäufer fotografieren; KI hilft bei Beschreibung, Preis und dreisprachiger Anzeige. Käufer bieten nur an.",toShop:"Gebrauchtes ansehen",toWorkspace:"Arbeitsbereich öffnen",topicNote:"Dies ist die Themenseite: Kauft die Zeit aus und agentische KI. Gegenstände stehen auf der Gebraucht-Seite; Bearbeitung und Verhandlungs-Tracker im Arbeitsbereich.",wsNote:"Privater Arbeitsbereich: Anmeldung + Einladungscode nötig. Öffentlich die Gebraucht-Seite teilen, nicht diese."});
 
 let lang = localStorage.getItem('lang') || 'zh';
 function setLang(next){
@@ -40,7 +40,7 @@ grid.innerHTML = list.length? list.map(i=>`
 <div class="body">
 <h3>${esc(itemTitle(i))}</h3>
 <div class="price">${i.price?'€'+esc(i.price):''}</div>
-<div class="meta">${i.condition?T[lang].condition+': '+esc(condLabel(i.condition))+'<br>':''}${T[lang].pickup}: ${esc(i.city)} · ${T[lang].owner}: ${esc(i.owner)}</div>
+<div class="meta">${i.description?esc(i.description.split('\n')[0])+'<br>':''}${i.condition?T[lang].condition+': '+esc(condLabel(i.condition))+'<br>':''}${T[lang].pickup}: ${esc(i.city)} · ${T[lang].owner}: ${esc(i.owner)}</div>
 <div class="spacer"></div>
 <button class="btn primary" data-offer="${i.id}">${T[lang].contactOwner}</button>
 </div>
@@ -130,7 +130,7 @@ city:document.getElementById('fCity').value.trim(),
 owner:document.getElementById('fOwner').value.trim(),
 email:document.getElementById('fEmail').value.trim(),
 condition:document.getElementById('fCondition')?.value||'good',
-photoUrl:document.getElementById('fPhotoUrl')?.value.trim()||'',
+photoUrl:document.getElementById('fPhotoUrl')?.value.trim()||'',description:document.getElementById('fDesc')?.value.trim()||'',
 status:document.getElementById('fStatus').value,
 notes:document.getElementById('fNotes').value.trim()};
 const ix=items.findIndex(i=>i.id===id);
@@ -153,7 +153,7 @@ document.getElementById('fCity').value=i.city;
 document.getElementById('fOwner').value=i.owner;
 document.getElementById('fEmail').value=i.email;
 if(document.getElementById('fCondition')) document.getElementById('fCondition').value=i.condition||'good';
-if(document.getElementById('fPhotoUrl')) document.getElementById('fPhotoUrl').value=i.photoUrl||'';
+if(document.getElementById('fPhotoUrl')) document.getElementById('fPhotoUrl').value=i.photoUrl||''; if(document.getElementById('fDesc')) document.getElementById('fDesc').value=i.description||'';
 document.getElementById('fStatus').value=i.status;
 document.getElementById('fNotes').value=i.notes||'';}
 if(del){items=items.filter(x=>x.id!==del); renderAll();
@@ -194,3 +194,62 @@ function renderAll(){ renderShop(); renderItemList(); renderThreads();}
 window.renderAll=renderAll;
 window.__setItems=arr=>{items=arr; renderAll();};
 setLang(lang);
+
+
+/* ---------- one-click AI generate + publish/share ---------- */
+function listingText(){
+  const title=document.getElementById('fTitle')?.value.trim()||'';
+  const price=document.getElementById('fPrice')?.value.trim()||'';
+  const city=document.getElementById('fCity')?.value.trim()||'Bremen';
+  const desc=document.getElementById('fDesc')?.value.trim()||'';
+  const url='https://crogerwu.github.io/showcase/shop.html';
+  return `${title}${price?' · €'+price:''}\n${desc}\n${T[lang].pickup}: ${city}\n${url}`;
+}
+document.getElementById('publishBtn')?.addEventListener('click',()=>{
+  document.getElementById('fStatus').value='published';
+  document.getElementById('itemForm').requestSubmit();
+});
+document.querySelectorAll('[data-share]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const text=listingText(); const url='https://crogerwu.github.io/showcase/shop.html';
+  const kind=btn.dataset.share;
+  if(kind==='whatsapp') window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  else if(kind==='telegram') window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank');
+  else if(kind==='facebook') window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');
+  else if(kind==='copy'){ await navigator.clipboard.writeText(text); alert(text); }
+  else {
+    await navigator.clipboard.writeText(text).catch(()=>{});
+    const dest={kleinanzeigen:'https://www.kleinanzeigen.de/',ebay:'https://www.ebay.de/sl/sell',marketplace:'https://www.facebook.com/marketplace/create/item'}[kind];
+    window.open(dest,'_blank');
+  }
+}));
+document.getElementById('aiGen')?.addEventListener('click',async()=>{
+  const status=document.getElementById('aiGenStatus');
+  const title=document.getElementById('fTitle').value.trim();
+  const file=document.getElementById('fPhotoFile')?.files?.[0];
+  if(!title && !file){ status.textContent=T[lang].aiNeedTitle; return; }
+  const endpoint=window.AI_ENDPOINT||'';
+  if(endpoint){
+    try{
+      status.textContent='…';
+      let imageDataUrl='';
+      if(file) imageDataUrl=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);});
+      const token=window.__getIdToken?await window.__getIdToken():'';
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+        body:JSON.stringify({title,condition:document.getElementById('fCondition').value,
+          city:document.getElementById('fCity').value.trim(),price:document.getElementById('fPrice').value.trim(),imageDataUrl})});
+      const out=await res.json();
+      if(!res.ok) throw new Error(out.error||res.status);
+      if(out.title) document.getElementById('fTitle').value=out.title;
+      if(out.description) document.getElementById('fDesc').value=out.description;
+      if(out.suggestedPrice && !document.getElementById('fPrice').value) document.getElementById('fPrice').value=out.suggestedPrice;
+      if(out.floorSuggestion && !document.getElementById('fFloor').value) document.getElementById('fFloor').value=out.floorSuggestion;
+      status.textContent=T[lang].aiDone; return;
+    }catch(e){ status.textContent=String(e.message||e); return; }
+  }
+  const c=document.getElementById('fCondition').value;
+  const city=document.getElementById('fCity').value.trim()||'Bremen';
+  const price=document.getElementById('fPrice').value.trim();
+  document.getElementById('fDesc').value=
+`【中文】${title}，狀況：${cond[c].zh}。${price?'展示價 €'+price+'，':''}歡迎出價，AI 會在本人底線內回覆並通知本人。取貨：${city} 面交。\n【English】${title} — condition: ${cond[c].en}. ${price?'Asking €'+price+'. ':''}Offers welcome; AI replies within the owner's limits and notifies the owner. Pickup in ${city}.\n【Deutsch】${title} — Zustand: ${cond[c].de}. ${price?'Preis €'+price+'. ':''}Angebote willkommen; die KI antwortet innerhalb der gesetzten Grenzen und benachrichtigt den Eigentümer. Abholung in ${city}.`;
+  status.textContent=T[lang].aiLocal;
+});

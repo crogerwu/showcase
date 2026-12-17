@@ -81,6 +81,7 @@ if (isFirebaseConfigured) {
     subscribeItems();
   }
 
+  window.__getIdToken = async () => auth.currentUser ? auth.currentUser.getIdToken() : '';
   window.cloudLogin = async () => {
     try {
       const cred = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
