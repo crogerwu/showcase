@@ -83,8 +83,8 @@ const price=parseFloat(item.price)||0;
 const floor=parseFloat(item.floor)||price*0.85;
 let reply;
 if(offer>=floor) reply=T[lang].aiReplyAccept;
-else if(offer>=floor*0.9) reply=T[lang].aiReplyCounter.replace('{x}',Math.ceil(floor));
-else reply=T[lang].aiReplyLow.replace('{x}',Math.ceil(price*0.9));
+else if(offer>=floor*0.9) reply=T[lang].aiReplyCounter;
+else reply=T[lang].aiReplyLow;
 threads.unshift({id:'t'+Date.now(),itemId:item.id,itemTitle:itemTitle(item),offer:String(offer),
 buyer:document.getElementById('offerName').value.trim()||'—',
 msg:document.getElementById('offerMsg').value.trim(),aiReply:reply,status:'negotiating'});

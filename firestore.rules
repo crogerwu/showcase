@@ -5,7 +5,7 @@ rules_version = '2';
 //                                       sid doubles as the invite code
 //   spaces/{sid}/items/{id}          -> full item incl. internal notes (members only)
 //   publicItems/{id}                 -> public fields only, status=published (anyone reads)
-// Negotiation happens directly with the owner; nothing here handles payment.
+// AI negotiates within owner's floor; owner notified, can close/step in.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -18,12 +18,19 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == userId;
     }
 
+    match /invites/{code} {
+      // Knowing the code is the secret; only a space member may mint one.
+      allow get: if signedIn();
+      allow create: if signedIn() && isMember(request.resource.data.spaceId);
+      allow update, delete: if false;
+    }
     match /spaces/{sid} {
-      allow get: if signedIn();  // look up by invite code to join
+      allow get: if signedIn() && request.auth.uid in resource.data.members;  // look up by invite code to join
       allow create: if signedIn()
         && request.resource.data.members == [request.auth.uid]
         && request.resource.data.createdBy == request.auth.uid;
       allow update: if signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.inviteCode == resource.data.inviteCode
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
         && request.resource.data.members.size() == resource.data.members.size() + 1
         && request.resource.data.members.hasAll(resource.data.members)

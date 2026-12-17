@@ -34,30 +34,49 @@ if (isFirebaseConfigured) {
     );
   }
 
+  function newInviteCode() {
+    const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const buf = new Uint8Array(10);
+    crypto.getRandomValues(buf);
+    return Array.from(buf, (b) => chars[b % chars.length]).join("");
+  }
+
   async function enterSpace(user) {
     const profileRef = fsMod.doc(db, "users", user.uid);
     const profile = await fsMod.getDoc(profileRef);
+    let inviteCode = "";
     if (profile.exists() && profile.data().spaceId) {
       spaceId = profile.data().spaceId;
+      const space = await fsMod.getDoc(fsMod.doc(db, "spaces", spaceId));
+      if (space.exists()) inviteCode = space.data().inviteCode || "";
     } else {
-      const invite = document.getElementById("inviteCode").value.trim();
+      const invite = document.getElementById("inviteCode").value.trim().toUpperCase();
       if (invite) {
-        spaceId = invite;
+        // Invite code is a secret separate from spaceId: spaceId appears in
+        // publicItems, so it must never double as the join key.
+        const lookup = await fsMod.getDoc(fsMod.doc(db, "invites", invite));
+        if (!lookup.exists()) throw new Error("invite-not-found");
+        spaceId = lookup.data().spaceId;
+        await fsMod.setDoc(profileRef, { spaceId, inviteCode: invite, email: user.email || "" });
         await fsMod.updateDoc(fsMod.doc(db, "spaces", spaceId), {
           members: fsMod.arrayUnion(user.uid)
         });
+        inviteCode = invite;
       } else {
         const ref = fsMod.doc(fsMod.collection(db, "spaces"));
         spaceId = ref.id;
+        inviteCode = newInviteCode();
         await fsMod.setDoc(ref, {
           members: [user.uid],
           createdBy: user.uid,
+          inviteCode,
           createdAt: fsMod.serverTimestamp()
         });
+        await fsMod.setDoc(fsMod.doc(db, "invites", inviteCode), { spaceId });
+        await fsMod.setDoc(profileRef, { spaceId, inviteCode, email: user.email || "" });
       }
-      await fsMod.setDoc(profileRef, { spaceId, email: user.email || "" });
     }
-    status("Invite code / 邀請碼 / Einladungscode: " + spaceId);
+    status("Invite code / 邀請碼 / Einladungscode: " + inviteCode);
     if (window.__unlockWorkspace) window.__unlockWorkspace();
     subscribeItems();
   }
@@ -78,7 +97,7 @@ if (isFirebaseConfigured) {
     });
     const pubRef = fsMod.doc(db, "publicItems", data.id);
     if (data.status === "published") {
-      const { notes, floor, ...pub } = data;  // notes + negotiation floor never go public
+      const { notes, floor, email, ...pub } = data;  // notes, floor and owner email never go public
       await fsMod.setDoc(pubRef, { ...pub, spaceId });
     } else {
       await fsMod.deleteDoc(pubRef).catch(() => {});
