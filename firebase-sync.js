@@ -98,7 +98,7 @@ if (isFirebaseConfigured) {
     });
     const pubRef = fsMod.doc(db, "publicItems", data.id);
     if (data.status === "published") {
-      const { notes, floor, email, ...pub } = data;  // notes, floor and owner email never go public
+      const { notes, floor, email, channelAnalysis, ...pub } = data;  // notes, floor and owner email never go public
       await fsMod.setDoc(pubRef, { ...pub, spaceId });
     } else {
       await fsMod.deleteDoc(pubRef).catch(() => {});

@@ -117,7 +117,7 @@ if(window.__cloudMode && window.cloudLogin) window.cloudLogin(); else unlock();
 });
 function renderItemList(){
 const list=document.getElementById('itemList'); if(!list) return;
-list.innerHTML=items.map(i=>`<div class="item-row"><div><strong>${esc(itemTitle(i))}</strong><small>${esc(i.status)} · ${i.price?'€'+esc(i.price):''} · ${esc(i.owner)} · ${esc(i.city)}</small></div><div class="row-actions"><button class="small-btn" data-edit="${i.id}">${T[lang].edit}</button><button class="small-btn" data-del="${i.id}">${T[lang].del}</button></div></div>`).join('');
+list.innerHTML=items.map(i=>`<div class="item-row"><div><strong>${esc(itemTitle(i))}</strong><small>${esc(i.status)} · ${i.price?'€'+esc(i.price):''} · ${esc(i.owner)} · ${esc(i.city)}</small></div><div class="row-actions">${i.status!=="published"?`<button class="small-btn" data-publish="${i.id}">🚀 ${T[lang].publishShop||"Publish"}</button>`:""}<button class="small-btn" data-edit="${i.id}">${T[lang].edit}</button><button class="small-btn" data-del="${i.id}">${T[lang].del}</button></div></div>`).join('');
 localStorage.setItem('showcaseItems',JSON.stringify(items));
 }
 document.getElementById('itemForm')?.addEventListener('submit',e=>{
@@ -132,7 +132,7 @@ email:document.getElementById('fEmail').value.trim(),
 condition:document.getElementById('fCondition')?.value||'good',
 photoUrl:document.getElementById('fPhotoUrl')?.value.trim()||'',description:document.getElementById('fDesc')?.value.trim()||'',
 status:document.getElementById('fStatus').value,
-notes:document.getElementById('fNotes').value.trim()};
+channelAnalysis:document.getElementById('fAnalysis')?.value||'',notes:document.getElementById('fNotes').value.trim()};
 const ix=items.findIndex(i=>i.id===id);
 if(ix>=0) items[ix]={...items[ix],...data,titleKey:''}; else items.unshift(data);
 renderAll();
@@ -143,7 +143,8 @@ document.getElementById('resetItem')?.addEventListener('click',()=>{
 document.getElementById('itemForm').reset(); document.getElementById('itemId').value='';
 });
 document.getElementById('itemList')?.addEventListener('click',e=>{
-const ed=e.target.dataset.edit, del=e.target.dataset.del;
+const ed=e.target.dataset.edit, del=e.target.dataset.del, pub=e.target.dataset.publish;
+if(pub){const i=items.find(x=>x.id===pub); if(i){i.status='published'; renderAll(); if(window.__cloudMode&&window.cloudSave) window.cloudSave(i);} return;}
 if(ed){const i=items.find(x=>x.id===ed);
 document.getElementById('itemId').value=i.id;
 document.getElementById('fTitle').value=itemTitle(i);
@@ -243,6 +244,15 @@ document.getElementById('aiGen')?.addEventListener('click',async()=>{
       if(out.description) document.getElementById('fDesc').value=out.description;
       if(out.suggestedPrice && !document.getElementById('fPrice').value) document.getElementById('fPrice').value=out.suggestedPrice;
       if(out.floorSuggestion && !document.getElementById('fFloor').value) document.getElementById('fFloor').value=out.floorSuggestion;
+      if(out.channels||out.model){
+        const rows=(out.channels||[]).map(c=>`<tr><td>${esc(c.channel)}</td><td>${esc(c.probability)}</td><td>${esc(c.speed)}</td><td>${esc(c.price)}</td><td>${esc(c.note)}</td></tr>`).join('');
+        const q=encodeURIComponent(out.imageSearchQuery||out.model||out.title||'');
+        document.getElementById('analysisPanel').innerHTML=
+          `<div class="panel" style="margin-top:12px"><h3>📊 渠道分析（AI 估計）${out.model?' · 型號：'+esc(out.model):''}</h3>
+           <table style="width:100%;font-size:.85em;border-collapse:collapse"><tr><th align="left">渠道</th><th align="left">成交機率</th><th align="left">速度</th><th align="left">價格</th><th align="left">備註</th></tr>${rows}</table>
+           <p class="small">型號清楚圖片：<a target="_blank" href="https://www.google.com/search?tbm=isch&q=${q}">Google 圖片搜尋</a> · <a target="_blank" href="https://www.kleinanzeigen.de/s-${q}/k0">Kleinanzeigen 同型號行情</a>（找到清楚圖可長按複製圖片網址貼回照片欄；自己的實拍仍是主圖）</p></div>`;
+        document.getElementById('fAnalysis').value=JSON.stringify(out.channels||[]);
+      }
       status.textContent=T[lang].aiDone; return;
     }catch(e){ status.textContent=String(e.message||e); return; }
   }

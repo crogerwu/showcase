@@ -98,7 +98,11 @@ Reply with ONLY JSON, no markdown:
 {"title": string (short, German marketplace style),
  "description": string (three short paragraphs prefixed 【中文】, 【English】, 【Deutsch】; mention condition, pickup city, offers welcome, AI negotiates within owner limits and notifies owner; never mention any floor price),
  "suggestedPrice": number|null (fair second-hand asking price in EUR),
- "floorSuggestion": number|null (private minimum the owner might accept, about 80-90% of suggestedPrice)}` }];
+ "floorSuggestion": number|null (private minimum the owner might accept, about 80-90% of suggestedPrice),
+ "model": string (brand + model identified from photo, "" if unsure),
+ "imageSearchQuery": string (query to find a clear official product photo of this model),
+ "channels": [{"channel": string, "probability": string (e.g. "高/中/低" with rough %), "speed": string (typical days to sell), "price": string (realistic EUR range on that channel), "note": string (one short Chinese sentence)}]
+Channels to assess for Bremen, Germany: Kleinanzeigen, eBay, Facebook Marketplace, WhatsApp/LINE family & community groups, own showcase shop page. Base price ranges on typical German second-hand market for this item; be honest that these are estimates.` }];
     const m = /^data:(image\/[a-zA-Z.+-]+);base64,(.+)$/.exec(body.imageDataUrl || "");
     if (m) {
       if (m[2].length > 8_000_000) return json({ error: "image too large" }, 413, origin);
