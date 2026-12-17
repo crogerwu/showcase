@@ -253,3 +253,19 @@ document.getElementById('aiGen')?.addEventListener('click',async()=>{
 `【中文】${title}，狀況：${cond[c].zh}。${price?'展示價 €'+price+'，':''}歡迎出價，AI 會在本人底線內回覆並通知本人。取貨：${city} 面交。\n【English】${title} — condition: ${cond[c].en}. ${price?'Asking €'+price+'. ':''}Offers welcome; AI replies within the owner's limits and notifies the owner. Pickup in ${city}.\n【Deutsch】${title} — Zustand: ${cond[c].de}. ${price?'Preis €'+price+'. ':''}Angebote willkommen; die KI antwortet innerhalb der gesetzten Grenzen und benachrichtigt den Eigentümer. Abholung in ${city}.`;
   status.textContent=T[lang].aiLocal;
 });
+
+
+/* photo file -> compressed data URL stored with the item (no separate upload) */
+document.getElementById('fPhotoFile')?.addEventListener('change',e=>{
+  const file=e.target.files?.[0]; if(!file) return;
+  const img=new Image();
+  img.onload=()=>{
+    const scale=Math.min(1,900/img.width);
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    document.getElementById('fPhotoUrl').value=c.toDataURL('image/jpeg',0.72);
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(file);
+});
