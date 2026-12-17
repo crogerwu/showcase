@@ -19,7 +19,7 @@ const ALLOWED_EMAILS = [
 const ALLOWED_ORIGIN = "https://crogerwu.github.io";
 // Firebase Web API key 是公開值（本來就在網站程式裡），用來驗證 ID token
 const FIREBASE_API_KEY = "AIzaSyBcN0SeogKr6u3N3HHHokGfcisuC9Q52ZQ";
-const GEMINI_MODEL = "gemini-2.0-flash";
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
 
 
 function cors(origin) {
@@ -104,12 +104,16 @@ Reply with ONLY JSON, no markdown:
       if (m[2].length > 8_000_000) return json({ error: "image too large" }, 413, origin);
       parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
     }
-    const gres = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-      { method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({ contents: [{ parts }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }) });
+    let gres = null;
+    for (const model of GEMINI_MODELS) {
+      gres = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        { method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents: [{ parts }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }) });
+      if (gres.ok || gres.status !== 404) break;
+    }
     if (!gres.ok) return json({ error: "gemini HTTP " + gres.status }, 502, origin);
     const g = await gres.json();
     const text = g.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";

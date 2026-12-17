@@ -265,6 +265,7 @@ document.getElementById('fPhotoFile')?.addEventListener('change',e=>{
     c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     document.getElementById('fPhotoUrl').value=c.toDataURL('image/jpeg',0.72);
+    document.getElementById('aiGen')?.click();
     URL.revokeObjectURL(img.src);
   };
   img.src=URL.createObjectURL(file);
