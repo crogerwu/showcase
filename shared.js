@@ -248,8 +248,8 @@ document.getElementById('aiGen')?.addEventListener('click',async()=>{
         const rows=(out.channels||[]).map(c=>`<tr><td>${esc(c.channel)}</td><td>${esc(c.probability)}</td><td>${esc(c.speed)}</td><td>${esc(c.price)}</td><td>${esc(c.note)}</td></tr>`).join('');
         const q=encodeURIComponent(out.imageSearchQuery||out.model||out.title||'');
         document.getElementById('analysisPanel').innerHTML=
-          `<div class="panel" style="margin-top:12px"><h3>📊 渠道分析（AI 估計）${out.model?' · 型號：'+esc(out.model):''}</h3>
-           <table style="width:100%;font-size:.85em;border-collapse:collapse"><tr><th align="left">渠道</th><th align="left">成交機率</th><th align="left">速度</th><th align="left">價格</th><th align="left">備註</th></tr>${rows}</table>
+          `<div class="panel" style="margin-top:12px"><h3>📊 通路分析（AI 估計）${out.model?' · 型號：'+esc(out.model):''}</h3>
+           <table style="width:100%;font-size:.85em;border-collapse:collapse"><tr><th align="left">通路</th><th align="left">成交機率</th><th align="left">速度</th><th align="left">價格</th><th align="left">備註</th></tr>${rows}</table>
            <p class="small">型號清楚圖片：<a target="_blank" href="https://www.google.com/search?tbm=isch&q=${q}">Google 圖片搜尋</a> · <a target="_blank" href="https://www.kleinanzeigen.de/s-${q}/k0">Kleinanzeigen 同型號行情</a>（找到清楚圖可長按複製圖片網址貼回照片欄；自己的實拍仍是主圖）</p></div>`;
         document.getElementById('fAnalysis').value=JSON.stringify(out.channels||[]);
       }
