@@ -42,7 +42,7 @@ grid.innerHTML = list.length? list.map(i=>`
 <div class="body">
 <h3>${esc(itemTitle(i))}</h3>
 <div class="price">${i.price?'€'+esc(i.price):''}</div>
-<div class="meta">${i.description?esc(i.description.split('\n')[0])+'<br>':''}${i.condition?T[lang].condition+': '+esc(condLabel(i.condition))+'<br>':''}${T[lang].pickup}: ${esc(i.city)} · ${T[lang].owner}: ${esc(i.owner)}</div>
+<div class="meta">${i.description?esc(i.description.split('\n')[0])+'<br>':''}${i.condition?T[lang].condition+': '+esc(condLabel(i.condition))+'<br>':''}${T[lang].pickup}: ${esc(i.city||'Bremen')} · ${T[lang].owner}: ${esc(i.owner||'Roger')}</div>
 <div class="spacer"></div>
 <button class="btn primary" data-offer="${i.id}">${T[lang].contactOwner}</button>
 </div>
@@ -128,8 +128,8 @@ const id=document.getElementById('itemId').value||('i'+Date.now());
 const data={id,title:document.getElementById('fTitle').value.trim(),
 price:document.getElementById('fPrice').value.trim(),
 floor:document.getElementById('fFloor').value.trim(),
-city:document.getElementById('fCity').value.trim(),
-owner:document.getElementById('fOwner').value.trim(),
+city:document.getElementById('fCity').value.trim()||'Bremen',
+owner:document.getElementById('fOwner').value.trim()||'Roger',
 email:document.getElementById('fEmail').value.trim(),
 condition:document.getElementById('fCondition')?.value||'good',
 photoUrl:document.getElementById('fPhotoUrl')?.value.trim()||'',description:document.getElementById('fDesc')?.value.trim()||'',
@@ -239,7 +239,7 @@ document.getElementById('aiGen')?.addEventListener('click',async()=>{
       const token=window.__getIdToken?await window.__getIdToken():'';
       const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
         body:JSON.stringify({title,condition:document.getElementById('fCondition').value,
-          city:document.getElementById('fCity').value.trim(),price:document.getElementById('fPrice').value.trim(),imageDataUrl})});
+          city:document.getElementById('fCity').value.trim()||'Bremen',price:document.getElementById('fPrice').value.trim(),imageDataUrl})});
       const out=await res.json();
       if(!res.ok) throw new Error(out.error||res.status);
       if(out.title) document.getElementById('fTitle').value=out.title;
