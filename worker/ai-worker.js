@@ -96,7 +96,7 @@ Known: title="${body.title||""}", condition="${body.condition||""}", city="${bod
 If a photo is attached, identify the item, brand/model if visible, and honest condition notes. Never invent brand/model you cannot see.
 Reply with ONLY JSON, no markdown:
 {"title": string (short, German marketplace style),
- "description": string (three short paragraphs prefixed 【中文】 (Traditional Chinese, Taiwan usage — never Simplified characters),, 【English】, 【Deutsch】; mention condition, pickup city, offers welcome, AI negotiates within owner limits and notifies owner; never mention any floor price),
+ "description": string (five short paragraphs prefixed 【中文】 (Traditional Chinese, Taiwan usage — never Simplified characters), 【English】, 【Deutsch】, 【Français】, 【Suomi】; mention condition, pickup city, offers welcome, AI negotiates within owner limits and notifies owner; never mention any floor price),
  "suggestedPrice": number|null (fair second-hand asking price in EUR),
  "floorSuggestion": number|null (private minimum the owner might accept, about 80-90% of suggestedPrice),
  "model": string (brand + model identified from photo, "" if unsure),
